@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0A0E2C">
+<title>Legacy08 – Belajar Bahasa Indonesia lewat Artikel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EEF4F2;--ink:#12263A;--red:#D7263D;--teal:#0B7A75;--sun:#FFC93C;--mut:#4A5B6B;--ok:#0B7A75;--no:#D7263D}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:18px/1.7 "Source Serif 4",Georgia,serif}
+h1,h2,h3,.logo,button,summary{font-family:"Bricolage Grotesque","Trebuchet MS",sans-serif}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+header{position:sticky;top:0;z-index:5;background:var(--ink);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:.7rem 5vw}
+.logo{font-weight:800;font-size:1.6rem;text-decoration:none;letter-spacing:.02em}
+.logo span{color:var(--sun)}
+nav{display:flex;gap:1.2rem;font-size:.95rem}
+nav a{text-decoration:none;opacity:.85}nav a:hover{opacity:1;text-decoration:underline}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center;padding:4rem 5vw 3rem;max-width:1200px;margin:auto}
+.hero h1{font-size:clamp(2.2rem,5vw,3.8rem);line-height:1.05;font-weight:800;margin-bottom:1rem}
+.hero p{color:var(--mut);max-width:34em}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.5rem}
+.chip{border:2px solid var(--ink);background:transparent;color:var(--ink);padding:.3rem .9rem;border-radius:99px;font-size:.95rem;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff}
+.kata{background:var(--sun);border-radius:28px 28px 28px 6px;padding:2rem;transform:rotate(-1.5deg);box-shadow:8px 8px 0 var(--ink)}
+.kata small{font-family:"Bricolage Grotesque",sans-serif;font-weight:600}
+.kata .w{font:800 clamp(2.4rem,6vw,3.6rem)/1.1 "Bricolage Grotesque",sans-serif;margin:.3rem 0}
+.kata .e{font-style:italic;margin-top:.6rem}
+button.btn{background:var(--ink);color:#fff;border:0;border-radius:99px;padding:.55rem 1.2rem;font-size:1rem;font-weight:600;cursor:pointer;margin-top:1rem}
+button.btn:hover{background:var(--red)}
+main{max-width:1000px;margin:auto;padding:0 5vw}
+.art{padding:3.5rem 0;border-top:2px dashed #b9c9c4}
+.art h2{font-size:clamp(1.7rem,3.5vw,2.4rem);line-height:1.15;font-weight:800;margin-bottom:.6rem}
+.art>p.lead{color:var(--mut);max-width:40em;margin-bottom:1.5rem}
+.meta{font-size:.9rem;color:var(--teal);font-weight:600;margin-bottom:.4rem;font-family:"Bricolage Grotesque",sans-serif}
+.pairs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1rem}
+.pair{background:#fff;border-radius:18px;padding:1rem;box-shadow:0 2px 0 #c9d6d1}
+.pair .opts{display:flex;gap:.5rem}
+.pair button{flex:1;border:2px solid var(--ink);background:#fff;border-radius:12px;padding:.5rem;font-size:1.05rem;cursor:pointer}
+.pair button.ok{background:var(--ok);color:#fff;border-color:var(--ok)}
+.pair button.no{background:var(--no);color:#fff;border-color:var(--no)}
+.pair p{font-size:.9rem;margin-top:.6rem;color:var(--mut);min-height:1.4em}
+.skor{margin-top:1rem;font-family:"Bricolage Grotesque",sans-serif;font-weight:600}
+.builder{background:#fff;border-radius:24px;padding:1.5rem;border-left:10px solid var(--teal)}
+.builder .pick{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.2rem}
+.builder .pick button{border:2px solid var(--teal);color:var(--teal);background:#fff;border-radius:10px;padding:.3rem .8rem;font-size:1rem;cursor:pointer}
+.builder .pick button[aria-pressed=true]{background:var(--teal);color:#fff}
+.out{font:800 clamp(1.6rem,4vw,2.6rem)/1.2 "Bricolage Grotesque",sans-serif}
+.out em{font-style:normal;color:var(--red)}
+.rule{margin-top:.6rem;color:var(--mut)}
+details{background:#fff;border-radius:14px;padding:.8rem 1.1rem;margin-bottom:.7rem}
+summary{cursor:pointer;font-weight:600;font-size:1.05rem}
+details p{margin-top:.5rem}
+.salah{color:var(--red);text-decoration:line-through}
+.benar{color:var(--ok);font-weight:600}
+.dark{background:var(--ink);color:#fff;border-radius:32px;padding:3rem 2rem;margin:3.5rem 0;border-top:0}
+.dark .lead{color:#b9c9d6}
+.tl{border-left:4px solid var(--sun);padding-left:1.5rem;margin-left:.5rem}
+.tl div{position:relative;margin-bottom:1.4rem}
+.tl div::before{content:"";position:absolute;left:-2.1rem;top:.55rem;width:14px;height:14px;border-radius:50%;background:var(--red);border:3px solid var(--ink);outline:3px solid var(--sun)}
+.tl b{font:800 1.4rem "Bricolage Grotesque",sans-serif;color:var(--sun)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:.8rem}
+.grid details{margin:0;padding:.7rem 1rem}
+.grid details:nth-child(odd){background:#FFF3C9}
+.grid details:nth-child(3n){background:#D9EFEA}
+.quiz{background:var(--red);color:#fff;border-radius:28px;padding:2rem}
+.quiz h2{color:#fff}
+.quiz .q{font:600 1.3rem "Bricolage Grotesque",sans-serif;margin:1rem 0}
+.quiz .a{display:grid;gap:.6rem;max-width:420px}
+.quiz .a button{background:#fff;color:var(--ink);border:3px solid #fff;border-radius:14px;padding:.6rem 1rem;font-size:1.05rem;text-align:left;cursor:pointer}
+.quiz .a button.ok{background:var(--sun);border-color:var(--sun)}
+.quiz .a button.no{background:#8f1424;color:#fff;border-color:#8f1424}
+.quiz .fb{min-height:3em;margin-top:.8rem}
+nav{flex-wrap:wrap;gap:.9rem}
+nav button{background:none;border:0;color:#fff;opacity:.85;cursor:pointer;font-size:.95rem}
+nav button:hover{opacity:1}
+nav button[aria-pressed=true]{opacity:1;color:var(--sun);text-decoration:underline}
+.btn:disabled{opacity:.5;cursor:default}
+#q{width:100%;max-width:520px;font:inherit;padding:.7rem 1.1rem;border:3px solid var(--ink);border-radius:99px;background:#fff;margin-bottom:.8rem}
+#hasil{display:grid;gap:.6rem;margin-top:1.2rem}
+.hit{text-align:left;background:#fff;border:0;border-left:8px solid var(--teal);border-radius:12px;padding:.7rem 1rem;cursor:pointer;font:inherit;color:var(--ink)}
+.hit b{display:block;font-family:"Bricolage Grotesque",sans-serif}
+.hit span{color:var(--mut);font-size:.92rem}
+.gbox{background:#fff;border-radius:24px;padding:1.5rem;border-left:10px solid var(--red);margin-top:1.2rem}
+.gq{font:800 clamp(1.4rem,3.5vw,2.1rem)/1.25 "Bricolage Grotesque",sans-serif;margin-bottom:1rem}
+.gbox input{font:inherit;padding:.5rem 1rem;border:2px solid var(--ink);border-radius:12px;margin-top:.4rem}
+.gf{margin-top:1rem;min-height:2em;font-weight:600}
+.ig{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:.8rem;align-items:start}
+.ig details{margin:0;border-top:6px solid var(--teal)}
+.ig details:nth-child(even){border-top-color:var(--red)}
+.ig details:nth-child(3n){border-top-color:var(--sun)}
+.cta{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.2rem}
+.sapa{font-style:italic;color:var(--mut);border-left:5px solid var(--sun);padding-left:1rem;margin:0 0 1.2rem;max-width:40em}
+.dark .sapa{color:#d6e0ea}
+.quiz .sapa{color:#fff;border-color:#fff}
+footer{text-align:center;padding:3rem 5vw;color:var(--mut);font-size:.95rem}
+.hide{display:none}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:2.5rem}nav{display:none}.dark,.quiz{padding:1.6rem 1.1rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* ===== Desain batik: pola, stempel, tulisan tangan ===== */
+:root{--ink:#14183B;--bg:#EEF2F9;--indigo:#1E2A78;--sun:#F6B91B;--mut:#46506B;--acc:var(--red);
+--kw:radial-gradient(circle at 0 0,transparent 0 26px,rgba(255,255,255,.09) 27px 29px,transparent 30px),radial-gradient(circle at 100% 0,transparent 0 26px,rgba(255,255,255,.09) 27px 29px,transparent 30px),radial-gradient(circle at 0 100%,transparent 0 26px,rgba(255,255,255,.09) 27px 29px,transparent 30px),radial-gradient(circle at 100% 100%,transparent 0 26px,rgba(255,255,255,.09) 27px 29px,transparent 30px);
+--tu:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='12'%3E%3Cpath d='M0 0h24L12 12z'/%3E%3C/svg%3E");
+--tn:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='12'%3E%3Cpath d='M0 12h24L12 0z'/%3E%3C/svg%3E")}
+body{background-image:radial-gradient(rgba(20,24,59,.07) 1px,transparent 1.6px);background-size:22px 22px}
+[data-cat=pembuka],[data-cat=sejarah],[data-cat=kuis]{--acc:var(--sun)}
+[data-cat=info],[data-cat=cari]{--acc:var(--teal)}
+[data-cat=imbuhan]{--acc:#4C5BD4}
+[data-cat=peribahasa]{--acc:#E4572E}
+[data-cat=kalimat]{--acc:#7A4FD0}
+header{border-bottom:4px solid var(--sun)}
+nav button{border-radius:99px;padding:.2rem .8rem}
+nav button[aria-pressed=true]{background:var(--sun);color:var(--ink);text-decoration:none}
+.hero{max-width:none;margin:0;padding:4rem max(5vw,calc((100vw - 1100px)/2)) 5rem;background-color:var(--indigo);background-image:var(--kw);background-size:60px 60px;position:relative;overflow:hidden;color:#fff}
+.hero>div{position:relative;z-index:1}
+.hero h1{color:#fff;text-shadow:3px 3px 0 var(--red);letter-spacing:-.01em}
+.hero p{color:#D5DBF5}
+.hero .chip{border-color:#fff;color:#fff}
+.hero .chip[aria-pressed=true]{background:var(--sun);color:var(--ink);border-color:var(--sun)}
+.kata{position:relative;box-shadow:9px 9px 0 var(--red);color:var(--ink)}
+.kata::before{content:"";position:absolute;top:-14px;left:38%;width:96px;height:26px;background:rgba(255,255,255,.6);transform:rotate(4deg)}
+.art:not(.dark){border-top:0;padding:2.2rem 0 3rem}
+.art:not(.dark)::before{content:"";display:block;height:12px;width:100%;margin-bottom:2.2rem;background:var(--acc);-webkit-mask:var(--tu) repeat-x;mask:var(--tu) repeat-x}
+.meta{display:inline-block;background:var(--acc);color:var(--ink);padding:.2rem .8rem;border:2px dashed var(--ink);border-radius:8px;transform:rotate(-2deg);margin-bottom:.9rem}
+.art h2{text-decoration:underline wavy var(--acc);text-decoration-thickness:3px;text-underline-offset:.22em;text-decoration-skip-ink:none}
+.sapa{font-style:normal;color:var(--ink);border:0;padding:.8rem 1.2rem;background:rgba(255,255,255,.75);background:color-mix(in srgb,var(--acc) 24%,white);border-radius:4px 18px 4px 18px;transform:rotate(-.6deg);max-width:34em}
+.dark .sapa,.quiz .sapa,.hero p.sapa{color:var(--ink)}
+#pembuka .sapa+p::first-letter{font:800 3.8rem/.8 "Bricolage Grotesque",sans-serif;float:left;padding:.35rem .6rem 0 0;color:var(--red)}
+.pair,.builder,.gbox{border:2px solid var(--ink);box-shadow:5px 5px 0 var(--acc)}
+.builder{border-radius:26px 8px 26px 8px}
+.gbox{border-radius:8px 26px 8px 26px}
+.pair{border-radius:16px 4px 16px 4px}
+.ig details{border:2px solid var(--ink);border-top-width:10px;border-radius:10px 22px 10px 22px}
+.btn{border:2px solid var(--ink);box-shadow:3px 3px 0 var(--acc)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--acc)}
+.dark,.quiz{background-image:var(--kw);background-size:60px 60px}
+.masuk{animation:buka .55s ease-out}
+@keyframes buka{from{clip-path:inset(0 0 100% 0);transform:translateY(-10px)}to{clip-path:inset(-20px);transform:none}}
+footer{position:relative;background:var(--indigo);color:#D5DBF5;margin-top:4rem;padding-top:3rem}
+footer::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px;background:var(--indigo);-webkit-mask:var(--tn) repeat-x;mask:var(--tn) repeat-x}
+@media(max-width:760px){.hero{padding:2.5rem 6vw 3.5rem}.sapa{font-size:1.35rem}}
+@media(prefers-reduced-motion:reduce){.fl,.masuk{animation:none}}
+
+/* ===== Info: daftar materi rapi ===== */
+#idxm{margin:0 0 1.2rem}
+.acc{display:grid;gap:.7rem;max-width:780px}
+.acc details{--c:var(--teal);margin:0;padding:0;background:#fff;border:2px solid var(--ink);border-left:10px solid var(--c);border-radius:6px 18px 6px 18px;overflow:hidden;scroll-margin-top:5rem}
+.acc details:nth-child(3n+2){--c:var(--red)}
+.acc details:nth-child(3n){--c:var(--sun)}
+.acc summary{list-style:none;display:flex;flex-wrap:wrap;align-items:baseline;gap:.1rem .9rem;padding:.8rem 3rem .8rem 1.1rem;position:relative}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:"+";position:absolute;right:1.1rem;top:.5rem;font:800 1.7rem/1 "Bricolage Grotesque",sans-serif}
+.acc details[open] summary::after{content:"–"}
+.acc .t{font-size:1.12rem}
+.acc small{font:400 .9rem "Source Serif 4",Georgia,serif;color:var(--mut)}
+.acc .bd{padding:.9rem 1.1rem 1.1rem;border-top:2px dashed #c6cfe0}
+.acc details p.op{color:var(--mut);margin:0 0 .8rem}
+.rows{list-style:none;padding:0;margin:0;display:grid;gap:.25rem}
+.rows li{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;padding:.35rem .7rem;border-radius:8px;line-height:1.45}
+.rows li:nth-child(odd){background:#EEF2F9}
+.rows.kv li{grid-template-columns:7rem 1fr}
+.rows.k3 li{grid-template-columns:10rem 4.5rem 1fr}
+.rows li.hd{background:var(--ink);color:#fff;font:600 .85rem "Bricolage Grotesque",sans-serif;padding:.25rem .7rem}
+@media(max-width:560px){.rows.kv li{grid-template-columns:5.6rem 1fr}.rows.k3 li{grid-template-columns:6.8rem 3.6rem 1fr;font-size:.92rem}}
+
+.rows.kk li{grid-template-columns:7.6rem 1fr 1fr}
+.spok{display:flex;flex-wrap:wrap;gap:.5rem;margin:.2rem 0 1rem}
+.spok span{padding:.35rem .8rem;border:2px solid var(--ink);border-radius:12px 4px 12px 4px;font-weight:600}
+.spok i{display:block;font:600 .72rem "Bricolage Grotesque",sans-serif;font-style:normal;color:var(--mut)}
+.spok .s{background:var(--sun)}.spok .p{background:#BFE7E2}.spok .o{background:#F9C7CD}.spok .k{background:#CCD3F7}
+@media(max-width:560px){.rows.kk li{grid-template-columns:5.8rem 1fr;font-size:.92rem}.rows.kk li>span:nth-child(3){grid-column:2}}
+
+/* ===== Tema bawah: hijau mint ke biru langit, berpola batik ===== */
+:root{--bg:#C6E9DF;--kwd:radial-gradient(circle at 0 0,transparent 0 26px,rgba(20,24,59,.08) 27px 29px,transparent 30px),radial-gradient(circle at 100% 0,transparent 0 26px,rgba(20,24,59,.08) 27px 29px,transparent 30px),radial-gradient(circle at 0 100%,transparent 0 26px,rgba(20,24,59,.08) 27px 29px,transparent 30px),radial-gradient(circle at 100% 100%,transparent 0 26px,rgba(20,24,59,.08) 27px 29px,transparent 30px)}
+body{background-color:#C6E9DF;background-image:var(--kwd),linear-gradient(180deg,#C6E9DF 0%,#A9D4EA 100%);background-size:60px 60px,100% 100%;background-repeat:repeat,no-repeat}
+[data-cat=info],[data-cat=cari]{--acc:#0B5D66}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:12px;background:var(--sun);-webkit-mask:var(--tn) repeat-x;mask:var(--tn) repeat-x}
+
+/* ===== Sejarah, kuis, pilihan ganda ===== */
+.tabel{max-width:780px;background:#fff;border:2px solid var(--ink);border-radius:6px 18px 6px 18px;padding:1rem;box-shadow:5px 5px 0 var(--acc)}
+.kunci{margin-top:1.4rem;display:grid;gap:.6rem;max-width:640px}
+.kunci h3{font-size:1.3rem}
+.kj{background:rgba(255,255,255,.14);border-radius:12px;padding:.6rem .9rem}
+.kj b,.kj span,.kj em{display:block}
+.kj span{color:var(--sun);font-weight:600}
+.kj em{font-size:.92rem;opacity:.92}
+.mc{display:grid;gap:.6rem;max-width:460px;margin-top:.6rem}
+.opt{text-align:left;border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:12px;padding:.6rem 1rem;font:inherit;font-size:1.05rem;cursor:pointer}
+.opt:hover:not(:disabled){background:var(--sun)}
+.opt.ok{background:var(--ok);color:#fff;border-color:var(--ok)}
+.opt.no{background:var(--no);color:#fff;border-color:var(--no)}
+.gh{color:var(--mut);margin-bottom:.4rem}
+
+/* ===== Sastra dan menulis ===== */
+[data-cat=sastra]{--acc:#F08A4B}
+[data-cat=menulis]{--acc:#3BA776}
+.sus{display:grid;gap:.5rem;max-width:620px;margin:.6rem 0}
+.sus .opt{max-width:none}
+.sus ol{padding-left:1.4rem;display:grid;gap:.3rem}
+
+/* ===== Animasi ringan ===== */
+@keyframes masuk{from{opacity:0}to{opacity:1}}
+@keyframes bukaisi{from{opacity:0}to{opacity:1}}
+@keyframes pop{0%{scale:1}40%{scale:1.06}100%{scale:1}}
+@keyframes getar{0%,100%{translate:0 0}25%{translate:-5px 0}50%{translate:4px 0}75%{translate:-2px 0}}
+.masuk{animation:masuk .3s ease-out}
+details[open]>:not(summary){animation:bukaisi .2s ease-out both}
+.opt.ok,.pair button.ok,.quiz .a button.ok{animation:pop .35s}
+.opt.no,.pair button.no,.quiz .a button.no{animation:getar .3s}
+.btn,.chip,.opt,nav button,.hit,.quiz .a button,.pair button{transition:background-color .15s,color .15s}
+.art h2{text-decoration:none;position:relative;padding-bottom:.7rem}
+.art h2::after{content:"";position:absolute;left:0;bottom:0;height:10px;width:min(100%,16rem);background:var(--acc);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='10'%3E%3Cpath d='M0 5Q7 0 14 5T28 5' fill='none' stroke='black' stroke-width='3'/%3E%3C/svg%3E") repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='10'%3E%3Cpath d='M0 5Q7 0 14 5T28 5' fill='none' stroke='black' stroke-width='3'/%3E%3C/svg%3E") repeat-x}
+@keyframes naik{from{opacity:0;translate:0 26px}to{opacity:1;translate:0 0}}
+@keyframes gelombang{0%,100%{translate:0 0}50%{translate:0 -5px}}
+@keyframes melayang{0%,100%{transform:rotate(-1.5deg) translateY(0)}50%{transform:rotate(-.4deg) translateY(-10px)}}
+@keyframes ganti{from{opacity:0;translate:0 16px;scale:.94}to{opacity:1;translate:0 0;scale:1}}
+@keyframes tulis{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(-6px -6px -6px -6px)}}
+.kata{animation:melayang 6s ease-in-out infinite}
+.ganti{animation:ganti .5s cubic-bezier(.2,.8,.2,1) both}
+.h1w{display:inline-block;animation:naik .8s cubic-bezier(.2,.8,.2,1) both,gelombang 4s ease-in-out infinite}
+.art.masuk>.sapa,.hero .sapa{animation:tulis 1.1s cubic-bezier(.2,.8,.2,1) .2s both}
+.rv{opacity:0;translate:0 26px}
+.rv.in{opacity:1;translate:0 0;transition:opacity .55s ease-out,translate .65s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0ms)}
+#boom{position:fixed;inset:0;pointer-events:none;z-index:30}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1!important;translate:none!important}.kata,.ganti,.h1w,.art.masuk>.sapa,.hero .sapa,.masuk,details[open]>:not(summary),.opt.ok,.opt.no,.pair button.ok,.pair button.no,.quiz .a button.ok,.quiz .a button.no{animation:none}}
+
+/* rapikan menu atas */
+.logo{white-space:nowrap}
+header nav{flex:1;justify-content:flex-end;margin-left:1rem;gap:.15rem .25rem}
+header nav button{padding:.2rem .6rem;font-size:.92rem;white-space:nowrap}
+
+/* ===== Tema malam batik (ringan) ===== */
+html{background:#080B26;scrollbar-color:#4C5BD4 #080B26}
+::selection{background:var(--sun);color:#14183B}
+body{--c1:#D7263D;--c2:#F6B91B;--c3:#0B7A75;--c4:#4C5BD4;background:#0A0E2C;color:#E6EAFB}
+body[data-tema=pembuka]{--c1:#D7263D;--c2:#F6B91B;--c3:#0B7A75;--c4:#4C5BD4}
+body[data-tema=info]{--c1:#0B7A75;--c2:#4C5BD4;--c3:#F6B91B;--c4:#0B5D66}
+body[data-tema=ejaan]{--c1:#D7263D;--c2:#F08A4B;--c3:#4C5BD4;--c4:#7A4FD0}
+body[data-tema=imbuhan]{--c1:#4C5BD4;--c2:#7A4FD0;--c3:#0B7A75;--c4:#D7263D}
+body[data-tema=kalimat]{--c1:#7A4FD0;--c2:#D94F9B;--c3:#4C5BD4;--c4:#F6B91B}
+body[data-tema=sejarah]{--c1:#F6B91B;--c2:#D7263D;--c3:#B5651D;--c4:#1E2A78}
+body[data-tema=peribahasa]{--c1:#E4572E;--c2:#F6B91B;--c3:#D94F9B;--c4:#0B7A75}
+body[data-tema=sastra]{--c1:#F08A4B;--c2:#D94F9B;--c3:#7A4FD0;--c4:#0B7A75}
+body[data-tema=menulis]{--c1:#3BA776;--c2:#0B7A75;--c3:#4C5BD4;--c4:#F6B91B}
+body[data-tema=cari]{--c1:#0B7A75;--c2:#2E86DE;--c3:#4C5BD4;--c4:#F6B91B}
+body[data-tema=game]{--c1:#2E86DE;--c2:#4C5BD4;--c3:#D7263D;--c4:#F6B91B}
+body[data-tema=kuis]{--c1:#D7263D;--c2:#F6B91B;--c3:#7A4FD0;--c4:#0B7A75}
+/* latar diam: gradien lembut tanpa blur dan tanpa animasi */
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+ background:radial-gradient(60% 45% at 12% 12%,color-mix(in srgb,var(--c1) 36%,transparent),transparent 70%),radial-gradient(55% 45% at 95% 45%,color-mix(in srgb,var(--c3) 34%,transparent),transparent 70%),radial-gradient(65% 50% at 25% 100%,color-mix(in srgb,var(--c4) 38%,transparent),transparent 70%),linear-gradient(180deg,#0C1034,#071A2B)}
+header,main,footer,.hero{position:relative;z-index:1}
+header{position:sticky;z-index:5;background:#0A0E2C}
+
+/* teks langsung di atas latar gelap */
+.art h2{color:#fff}
+.art>p.lead,.art>.lead{color:#B4BFE9}
+.skor,#hasil{color:#E6EAFB}
+.dark .lead{color:#C4D0EA}
+.chip{border-color:#CBD3F5;color:#E6EAFB}
+.chip[aria-pressed=true]{background:var(--sun);color:#14183B;border-color:var(--sun)}
+.hero .chip{border-color:#fff;color:#fff}
+.hero .chip[aria-pressed=true]{background:var(--sun);color:#14183B}
+
+/* kertas hangat untuk kartu */
+:root{--card:#F1ECDF}
+.pair,.builder,.gbox,.tabel,details,.hit,.acc details{background:var(--card);color:var(--ink)}
+.pair,.builder,.gbox,.tabel{box-shadow:5px 5px 0 var(--acc)}
+.ig details,.grid details,.acc details{box-shadow:none}
+.grid details:nth-child(odd){background:#EADDAF}
+.grid details:nth-child(3n){background:#CADCD5}
+.rows li:nth-child(odd){background:#E5DFD0}
+.rows li.hd{background:var(--ink);color:#fff}
+.opt,.pair button,.builder .pick button{background:var(--card)}
+.pair button.ok,.opt.ok,.builder .pick button[aria-pressed=true]{background:var(--ok);color:#fff}
+.pair button.no,.opt.no{background:var(--no);color:#fff}
+#q{background:var(--card);border-color:var(--sun);color:var(--ink);font-size:16px}
+.hit{border-left-color:var(--sun)}
+.btn{background:var(--sun);color:#14183B;border-color:#14183B}
+.btn:disabled{opacity:.5}
+@media(hover:hover){.chip:hover{background:rgba(255,255,255,.1)}.opt:hover:not(:disabled){background:var(--sun)}button.btn:hover{background:#fff;color:#14183B}}
+
+/* sapaan */
+.sapa,.dark .sapa,.quiz .sapa,.hero p.sapa{font:italic 400 1.1rem/1.6 "Source Serif 4",Georgia,serif;transform:none;background:rgba(255,255,255,.1);color:#F3F5FF;border:0;border-left:5px solid var(--acc)}
+.quiz .sapa{border-left-color:#fff;background:rgba(255,255,255,.14)}
+
+/* blok besar */
+.hero{background-color:#161E68}
+.dark{background-color:#141A5C;border:2px solid color-mix(in srgb,var(--sun) 40%,transparent)}
+.quiz{background-color:#A81D33}
+footer{background:#161E68}
+.kata{box-shadow:9px 9px 0 var(--red)}
+
+/* ===== Ramah HP ===== */
+html{-webkit-text-size-adjust:100%}
+body{overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+button,summary,input{touch-action:manipulation}
+.pairs{grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr))}
+.ig{grid-template-columns:repeat(auto-fill,minmax(min(270px,100%),1fr))}
+.grid{grid-template-columns:repeat(auto-fill,minmax(min(160px,100%),1fr))}
+header nav{position:relative}
+@media(hover:none){
+ button.btn:hover{background:var(--sun);color:#14183B}
+ .chip:hover{background:transparent}
+ .chip[aria-pressed=true]:hover{background:var(--sun)}
+}
+@media(max-width:760px){
+ body{font-size:17px;line-height:1.65}
+ header{flex-wrap:nowrap;gap:.6rem;padding:.45rem 3vw .45rem 4vw}
+ .logo{font-size:1.3rem;flex:0 0 auto}
+ header nav{display:flex!important;flex:1 1 auto;min-width:0;margin:0;justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:.3rem;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ header nav::-webkit-scrollbar{display:none}
+ header nav button{flex:0 0 auto;min-height:40px;padding:.3rem .85rem;font-size:.95rem}
+ .hero{padding:1.8rem 5vw 2.6rem;gap:1.6rem}
+ .hero h1{font-size:clamp(1.8rem,8vw,2.4rem);text-shadow:2px 2px 0 var(--red)}
+ .hero .chips{display:none}
+ .kata{box-shadow:5px 5px 0 var(--red);padding:1.2rem;border-radius:20px 20px 20px 6px}
+ .kata::before{display:none}
+ main{padding:0 4vw}
+ .art:not(.dark){padding:1.2rem 0 2rem}
+ .art:not(.dark)::before{margin-bottom:1.4rem}
+ .art h2{font-size:1.5rem}
+ .sapa,.dark .sapa,.quiz .sapa,.hero p.sapa{font-size:1.02rem;padding:.7rem .9rem}
+ .pair,.builder,.gbox,.tabel{box-shadow:3px 3px 0 var(--acc)}
+ .tabel,.gbox,.builder{padding:1rem}
+ .dark,.quiz{border-radius:20px;margin:2rem 0}
+ .gq{font-size:1.3rem}
+ .out{font-size:1.5rem}
+ .mc,.quiz .a,.sus{max-width:none}
+ .chip,.btn,.opt,.pair button,.builder .pick button,.quiz .a button{min-height:44px}
+ .opt,.quiz .a button{padding:.65rem 1rem}
+ .chip{padding:.4rem .95rem}
+ summary{padding-top:.35rem;padding-bottom:.35rem}
+ .cta .btn{flex:1 1 140px;margin-top:0}
+ .rows li{padding:.4rem .6rem}
+ footer{padding:2rem 5vw;margin-top:2.5rem}
+}
+@media(max-width:380px){body{font-size:16px}.hero h1{font-size:1.7rem}}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="#atas">Legacy<span>08</span></a>
+  <nav aria-label="Menu"><button data-f="pembuka" aria-pressed="true">Pembuka</button><button data-f="info" aria-pressed="false">Info</button><button data-f="ejaan" aria-pressed="false">Ejaan</button><button data-f="imbuhan" aria-pressed="false">Imbuhan</button><button data-f="kalimat" aria-pressed="false">Kalimat</button><button data-f="sejarah" aria-pressed="false">Sejarah</button><button data-f="peribahasa" aria-pressed="false">Peribahasa</button><button data-f="sastra" aria-pressed="false">Sastra</button><button data-f="menulis" aria-pressed="false">Menulis</button><button data-f="cari" aria-pressed="false">Cari</button><button data-f="game" aria-pressed="false">Tebak-tebakan</button><button data-f="kuis" aria-pressed="false">Kuis</button></nav>
+</header>
+
+<section class="hero" id="atas">
+  <div>
+    <h1>Bahasa yang kamu pakai tiap hari, ternyata banyak yang belum kamu tahu.</h1>
+    <p class="sapa">Halo. Situs kecil ini untuk yang sering ragu waktu menulis: “di rumah” atau “dirumah”, “apotek” atau “apotik”. Baca sebentar, lalu coba soalnya.</p>
+    <p>Legacy08 berisi catatan pendek tentang ejaan, imbuhan, kalimat, sejarah bahasa, peribahasa, dan sastra. Hampir tiap catatan punya soal kecil, jadi kamu bisa langsung mengecek ingatanmu.</p>
+    <div class="chips" role="group" aria-label="Pilih topik">
+      <button class="chip" data-f="pembuka" aria-pressed="true">Pembuka</button>
+      <button class="chip" data-f="info" aria-pressed="false">Info</button>
+      <button class="chip" data-f="ejaan" aria-pressed="false">Ejaan</button>
+      <button class="chip" data-f="imbuhan" aria-pressed="false">Imbuhan</button>
+      <button class="chip" data-f="kalimat" aria-pressed="false">Kalimat</button>
+      <button class="chip" data-f="sejarah" aria-pressed="false">Sejarah &amp; kata</button>
+      <button class="chip" data-f="peribahasa" aria-pressed="false">Peribahasa</button>
+      <button class="chip" data-f="sastra" aria-pressed="false">Sastra</button>
+      <button class="chip" data-f="menulis" aria-pressed="false">Menulis</button>
+      <button class="chip" data-f="cari" aria-pressed="false">Cari</button>
+      <button class="chip" data-f="game" aria-pressed="false">Tebak-tebakan</button>
+      <button class="chip" data-f="kuis" aria-pressed="false">Kuis</button>
+    </div>
+  </div>
+  <div class="kata" aria-live="polite">
+    <small>Kata hari ini</small>
+    <div class="w" id="kw"></div>
+    <div id="kt"></div>
+    <div class="e" id="ke"></div>
+    <button class="btn" id="kb">Kata lain</button>
+  </div>
+</section>
+
+
+<main>
+<article class="art" id="pembuka" data-cat="pembuka">
+  <div class="meta">Pembuka · sebelum kita mulai</div>
+  <h2>Tentang Legacy08</h2>
+  <p class="sapa">Legacy08 dibuat untuk orang yang sering berhenti di tengah kalimat karena ragu soal penulisan. Kalau itu kamu, halaman ini cocok.</p>
+  <p>Isinya catatan pendek tentang ejaan, imbuhan, kalimat, sejarah, peribahasa, dan sedikit sastra. Di bawah tiap catatan ada soal kecil, jadi kamu langsung tahu sudah paham atau belum.</p>
+  <p>Tidak ada nilai yang disimpan dan tidak ada yang menghakimi. Salah menulis “silahkan” itu biasa. Hampir semua orang pernah, termasuk yang sekarang rajin mengoreksi orang lain.</p>
+  <p>Urutannya bebas. Kalau dasarnya belum yakin, mulai dari Info. Kalau sudah, langsung ke Tebak-tebakan atau Kuis.</p>
+  <div class="cta"><button class="btn" data-f="info">Baca dulu di Info</button><button class="btn" data-f="ejaan">Mulai dari ejaan</button><button class="btn" data-f="cari">Cari sebuah kata</button><button class="btn" data-f="game">Langsung bermain</button></div>
+</article>
+
+<article class="art" id="info" data-cat="info">
+  <div class="meta">Info · pelajari dulu sebelum menebak</div>
+  <h2>Materi dasar</h2>
+  <p class="sapa">Jawaban di Tebak-tebakan dan Kuis semuanya berasal dari sini. Baca dulu sebentar supaya soalnya tidak terasa menjebak.</p>
+  <p class="lead">Buka materi lewat tombol di bawah atau langsung dari daftar. Setelah itu baru coba permainan dan kuisnya.</p>
+  <div class="chips" id="idxm" role="group" aria-label="Lompat ke materi"><button class="chip" data-m="m1">Kata baku</button><button class="chip" data-m="m2">Serapan</button><button class="chip" data-m="m3">Awalan me-</button><button class="chip" data-m="m4">Hemat kata</button><button class="chip" data-m="m5">Istilah</button><button class="chip" data-m="m6">Sejarah</button><button class="chip" data-m="m7">“di”</button><button class="chip" data-m="m8">EYD</button><button class="chip" data-m="m9">SPOK</button><button class="chip" data-m="m10">Sejarah bahasa</button></div>
+<div class="acc">
+<details id="m1" name="materi" open><summary><span class="t">Kata baku yang sering tertukar</span><small>sembilan kata yang paling sering membuat ragu</small></summary><div class="bd"><p class="op"><i>Sembilan kata yang paling sering salah tulis. Bentuk di kolom kiri yang baku.</i></p><ul class="rows two"><li class="hd"><span>Tulis ini</span><span>Bukan ini</span></li><li><span><span class="benar">apotek</span></span><span><span class="salah">apotik</span></span></li><li><span><span class="benar">analisis</span></span><span><span class="salah">analisa</span></span></li><li><span><span class="benar">risiko</span></span><span><span class="salah">resiko</span></span></li><li><span><span class="benar">nasihat</span></span><span><span class="salah">nasehat</span></span></li><li><span><span class="benar">silakan</span></span><span><span class="salah">silahkan</span></span></li><li><span><span class="benar">izin</span></span><span><span class="salah">ijin</span></span></li><li><span><span class="benar">praktik</span></span><span><span class="salah">praktek</span></span></li><li><span><span class="benar">antre</span></span><span><span class="salah">antri</span></span></li><li><span><span class="benar">Jumat</span></span><span><span class="salah">Jum’at</span></span></li></ul></div></details>
+<details id="m2" name="materi"><summary><span class="t">Asal kata serapan</span><small>kata dari bahasa lain yang sudah jadi milik kita</small></summary><div class="bd"><p class="op"><i>Contoh kata yang aslinya dari bahasa lain, tapi sekarang sudah dianggap kata kita sendiri.</i></p><ul class="rows kv"><li class="hd"><span>Bahasa asal</span><span>Contoh kata</span></li><li><span><b>Portugis</b></span><span>bendera, jendela, sepatu, meja, keju</span></li><li><span><b>Arab</b></span><span>selamat, kursi, waktu, kitab, ilmu</span></li><li><span><b>Belanda</b></span><span>kantor, handuk, kulkas, gratis</span></li><li><span><b>Sanskerta</b></span><span>bahasa, surga, cinta, raja</span></li><li><span><b>Tionghoa</b></span><span>lumpia, bihun, kecap, teko</span></li></ul></div></details>
+<details id="m3" name="materi"><summary><span class="t">Awalan me- dan perubahannya</span><small>cara me- menyesuaikan diri dengan huruf pertama kata dasar</small></summary><div class="bd"><p class="op"><i>Bentuk me- bergantung pada huruf pertama kata dasarnya. Lihat huruf pertamanya, lalu cocokkan dengan tabel.</i></p><ul class="rows k3"><li class="hd"><span>Kata dasar berawal</span><span>Menjadi</span><span>Contoh</span></li><li><span><b>l, m, n, r, w, y, ny</b></span><span>me-</span><span>lihat → melihat, rasa → merasa, nyanyi → menyanyi</span></li><li><span><b>b, f, v</b></span><span>mem-</span><span>beli → membeli, fitnah → memfitnah</span></li><li><span><b>p <small>luluh</small></b></span><span>mem-</span><span>pukul → memukul, pakai → memakai</span></li><li><span><b>c, d, j, z</b></span><span>men-</span><span>cari → mencari, dengar → mendengar</span></li><li><span><b>t <small>luluh</small></b></span><span>men-</span><span>tulis → menulis, tarik → menarik</span></li><li><span><b>s <small>luluh</small></b></span><span>meny-</span><span>sapu → menyapu, sikat → menyikat</span></li><li><span><b>g, h</b></span><span>meng-</span><span>gambar → menggambar, hitung → menghitung</span></li><li><span><b>a, i, u, e, o <small>(vokal)</small></b></span><span>meng-</span><span>ambil → mengambil, ikat → mengikat</span></li><li><span><b>k <small>luluh</small></b></span><span>meng-</span><span>kirim → mengirim, ketik → mengetik</span></li><li><span><b>satu suku kata</b></span><span>menge-</span><span>cat → mengecat, bom → mengebom</span></li></ul><p class="op" style="margin:.9rem 0 .4rem"><b>Luluh</b> artinya huruf pertama kata dasar hilang ketika diberi awalan. Hanya k, p, s, dan t yang bisa luluh.</p><p class="op" style="margin:0">Ingat: pengaruh → <span class="benar">memengaruhi</span>, bukan <span class="salah">mempengaruhi</span>. Namun punya → <span class="benar">mempunyai</span> adalah pengecualian.</p></div></details>
+<details id="m4" name="materi"><summary><span class="t">Hemat kata</span><small>cara membuat kalimat lebih ramping</small></summary><div class="bd"><p class="op"><i>Makna yang sudah diwakili satu kata tidak perlu ditulis dua kali.</i></p><ul class="rows two"><li class="hd"><span>Hindari</span><span>Pakai</span></li><li><span><span class="salah">agar supaya</span></span><span><span class="benar">agar</span></span></li><li><span><span class="salah">sangat indah sekali</span></span><span><span class="benar">sangat indah</span></span></li><li><span><span class="salah">para guru-guru</span></span><span><span class="benar">para guru</span></span></li><li><span><span class="salah">mundur ke belakang</span></span><span><span class="benar">mundur</span></span></li></ul></div></details>
+<details id="m5" name="materi"><summary><span class="t">Istilah penting</span><small>empat istilah yang sering muncul di permainan</small></summary><div class="bd"><p class="op"><i>Istilah yang dipakai di permainan.</i></p><ul class="rows kv"><li class="hd"><span>Istilah</span><span>Artinya</span></li><li><span><b>palindrom</b></span><span>kata yang dibaca dari depan atau belakang tetap sama: katak, malam, ibu, radar</span></li><li><span><b>kami</b></span><span>tidak termasuk lawan bicara</span></li><li><span><b>kita</b></span><span>termasuk lawan bicara</span></li><li><span><b>penggolong</b></span><span>kata bantu hitung: seekor ikan, sebuah rumah, selembar kertas, sebutir telur</span></li></ul></div></details>
+<details id="m6" name="materi"><summary><span class="t">Tahun dan peristiwa</span><small>lini masa singkat ejaan kita</small></summary><div class="bd"><p class="op"><i>Tahun-tahun penting dalam sejarah ejaan.</i></p><ul class="rows kv"><li class="hd"><span>Tahun</span><span>Peristiwa</span></li><li><span><b>1901</b></span><span>Ejaan van Ophuijsen</span></li><li><span><b>1928</b></span><span>Sumpah Pemuda, 28 Oktober</span></li><li><span><b>1945</b></span><span>UUD 1945 Pasal 36: bahasa Indonesia sebagai bahasa negara</span></li><li><span><b>1947</b></span><span>Ejaan Republik (Soewandi)</span></li><li><span><b>1972</b></span><span>Ejaan yang Disempurnakan (EYD)</span></li><li><span><b>2015</b></span><span>PUEBI</span></li><li><span><b>2022</b></span><span>EYD Edisi V</span></li></ul></div></details>
+<details id="m7" name="materi"><summary><span class="t">Awalan “di” dan kata depan “di”</span><small>kapan dipisah, kapan menyatu</small></summary><div class="bd"><p class="op"><i>Kata “di” bisa berdiri sendiri atau menempel pada kata lain, dan penulisannya berbeda.</i></p><ul class="rows kv"><li class="hd"><span>Menunjukkan</span><span>Penulisan</span></li><li><span><b>tempat</b></span><span>dipisah: di rumah, di sini, di mana</span></li><li><span><b>perbuatan</b></span><span>menyatu: dimakan, ditulis, dibaca</span></li><li><span><b>trik</b></span><span>kalau “di” bisa diganti “ke” atau “dari”, tulis terpisah</span></li></ul></div></details>
+<details id="m8" name="materi"><summary><span class="t">EYD</span><small>pedoman resmi cara menulis bahasa Indonesia</small></summary><div class="bd"><p class="op"><i>EYD adalah pedoman resmi menulis bahasa Indonesia: kapan memakai huruf kapital, di mana menaruh koma, dan bagaimana menulis kata.</i></p><ul class="rows kv"><li class="hd"><span>Aturan</span><span>Isinya</span></li><li><span><b>huruf kapital</b></span><span>awal kalimat, nama orang, tempat, hari, bulan, dan bahasa: Budi, Semarang, Senin, Mei, bahasa Jawa</span></li><li><span><b>tanda titik</b></span><span>menutup kalimat berita, dan dipakai pada singkatan: dll., dsb.</span></li><li><span><b>tanda koma</b></span><span>memisahkan perincian: Saya membeli apel, jeruk, dan mangga.</span></li><li><span><b>kata depan</b></span><span>di, ke, dari ditulis terpisah: di rumah, ke pasar, dari sekolah</span></li><li><span><b>awalan di-</b></span><span>ditulis menyatu dengan kata kerja: dibaca, ditulis</span></li><li><span><b>partikel</b></span><span>-lah, -kah, -tah menyatu: bacalah, siapakah. Kata pun terpisah: apa pun, siapa pun</span></li><li><span><b>huruf miring</b></span><span>untuk kata asing dan judul buku: <i>meeting</i>, <i>Laskar Pelangi</i></span></li><li><span><b>ejaan lama</b></span><span>dj → j, tj → c, j → y, nj → ny, sj → sy, ch → kh (sjarat → syarat)</span></li></ul><p class="op" style="margin:.9rem 0 0">Nama resminya kini Ejaan yang Disempurnakan Edisi V (2022). Orang-orang masih menyebutnya EYD.</p></div></details>
+<details id="m9" name="materi"><summary><span class="t">SPOK</span><small>kerangka sebuah kalimat</small></summary><div class="bd"><p class="op"><i>SPOK singkatan dari Subjek, Predikat, Objek, dan Keterangan, empat unsur utama kalimat.</i></p><div class="spok"><span class="s">Adik<i>Subjek</i></span><span class="p">membaca<i>Predikat</i></span><span class="o">buku<i>Objek</i></span><span class="k">di perpustakaan<i>Keterangan</i></span></div><ul class="rows kk"><li class="hd"><span>Unsur</span><span>Fungsinya</span><span>Contoh</span></li><li><span><b>Subjek (S)</b></span><span>pelaku, atau yang sedang dibicarakan</span><span>Adik</span></li><li><span><b>Predikat (P)</b></span><span>perbuatan atau keadaan</span><span>membaca</span></li><li><span><b>Objek (O)</b></span><span>yang dikenai perbuatan</span><span>buku</span></li><li><span><b>Keterangan (K)</b></span><span>tempat, waktu, cara, atau alasan</span><span>di perpustakaan</span></li></ul><p class="op" style="margin:.9rem 0 .4rem">Tips: untuk mencari subjek, tanyakan “siapa atau apa yang melakukan?”. Kalimat paling pendek cukup S dan P, seperti <i>Adik tidur.</i> Keterangan boleh berpindah tempat: <i>Di perpustakaan, adik membaca buku.</i></p><ul class="rows two"><li class="hd"><span>Hindari</span><span>Pakai</span></li><li><span><span class="salah">Dalam rapat itu membahas anggaran.</span></span><span><span class="benar">Rapat itu membahas anggaran.</span></span></li></ul><p class="op" style="margin:.4rem 0 0">Subjek tidak boleh diawali kata depan seperti <i>dalam</i> atau <i>di</i>. Kalau begitu, subjeknya hilang.</p></div></details>
+<details id="m10" name="materi"><summary><span class="t">Sejarah bahasa Indonesia</span><small>dari prasasti kuno sampai bahasa persatuan</small></summary><div class="bd"><p class="op"><i>Dari prasasti abad ketujuh sampai undang-undang tahun 2009.</i></p><ul class="rows kv"><li class="hd"><span>Tahun</span><span>Peristiwa</span></li><li><span><b>683</b></span><span>Prasasti Kedukan Bukit di Palembang ditulis dalam bahasa Melayu Kuno</span></li><li><span><b>Masa niaga</b></span><span>Bahasa Melayu menjadi bahasa penghubung antarpedagang di pelabuhan Nusantara</span></li><li><span><b>1901</b></span><span>Ejaan van Ophuijsen disusun</span></li><li><span><b>1917</b></span><span>Balai Pustaka berdiri dan menerbitkan bacaan berbahasa Melayu</span></li><li><span><b>1928</b></span><span>Sumpah Pemuda: pemuda berikrar menjunjung bahasa persatuan, bahasa Indonesia</span></li><li><span><b>1938</b></span><span>Kongres Bahasa Indonesia I diadakan di Solo</span></li><li><span><b>1945</b></span><span>UUD 1945 Pasal 36 menetapkan bahasa Indonesia sebagai bahasa negara</span></li><li><span><b>1972</b></span><span>Ejaan yang Disempurnakan (EYD) mulai dipakai</span></li><li><span><b>1988</b></span><span>Kamus Besar Bahasa Indonesia (KBBI) edisi pertama terbit</span></li><li><span><b>2009</b></span><span>UU Nomor 24 Tahun 2009 mengatur penggunaan bahasa Indonesia</span></li></ul><p class="op" style="margin:.9rem 0 0">Bahasa Indonesia berakar dari bahasa Melayu, lalu dipilih sebagai bahasa persatuan karena sudah lama dipakai banyak suku untuk saling berhubungan.</p></div></details>
+</div>
+  <div class="cta"><button class="btn" data-f="game">Mulai tebak-tebakan</button><button class="btn" data-f="kuis">Uji lewat kuis</button></div>
+</article>
+
+<article class="art" id="ejaan" data-cat="ejaan">
+  <div class="meta">Ejaan · tebak dulu, baru tahu</div>
+  <h2>Baku atau tidak baku? Pilih yang menurutmu benar</h2>
+  <p class="sapa">Tebak dulu sebelum melihat jawabannya. Beberapa kata di bawah hampir pasti pernah kamu tulis dengan ejaan yang salah.</p>
+  <p class="lead">Ketuk bentuk yang menurutmu baku.</p>
+  <div class="pairs" id="pairs"></div>
+  <div class="skor" id="skorBaku"></div>
+</article>
+
+<article class="art" id="kapital" data-cat="ejaan">
+  <div class="meta">Ejaan · huruf besar atau kecil</div>
+  <h2>Kapan huruf kapital dipakai?</h2>
+  <p class="sapa">Aturan huruf kapital sebenarnya tidak banyak, tapi gampang kelewat kalau mengetik cepat.</p>
+<p class="lead">Pilih penulisan yang benar. Aturannya ada di materi EYD pada bagian Info.</p><div class="gbox" id="mx-kapital" aria-live="polite"></div>
+</article>
+
+<article class="art" id="tandabaca" data-cat="ejaan">
+  <div class="meta">Ejaan · tanda baca</div>
+  <h2>Tanda baca kecil, akibatnya besar</h2>
+  <p class="sapa">Satu koma bisa mengubah arti. Bandingkan “Ayo makan, Nenek!” dengan “Ayo makan Nenek!”. Nasib Neneknya jelas beda.</p>
+<div class="ig"><details><summary>Titik ( . )</summary><p>Menutup kalimat berita: <i>Ibu memasak nasi goreng.</i> Dipakai juga pada singkatan gelar dan nomor, misalnya <i>Dr.</i> dan <i>No. 5</i>.</p></details><details><summary>Koma ( , )</summary><p>Memisahkan perincian: <i>Saya membeli apel, jeruk, dan mangga.</i> Dipakai sebelum <i>tetapi</i>: <i>Saya suka kopi, tetapi dia suka teh.</i> Dipakai juga setelah anak kalimat di awal: <i>Setelah makan, kami pulang.</i></p></details><details><summary>Tanda tanya ( ? )</summary><p>Menutup kalimat tanya: <i>Kapan kamu berangkat?</i></p></details><details><summary>Tanda seru ( ! )</summary><p>Dipakai pada perintah atau seruan yang kuat: <i>Awas, jalannya licin!</i></p></details><details><summary>Titik dua ( : )</summary><p>Dipakai setelah kalimat yang sudah lengkap, sebelum perincian: <i>Kami membeli buah: apel, jeruk, dan mangga.</i> Jangan dipakai di tengah kalimat yang belum lengkap, seperti <span class="salah">Kami membeli: apel, jeruk.</span></p></details><details><summary>Tanda petik ( “ ” )</summary><p>Mengapit ucapan langsung: <i>Ayah bertanya, “Kapan kamu pulang?”</i> Huruf pertama ucapan itu ditulis kapital.</p></details></div>
+</article>
+
+<article class="art" id="gaul" data-cat="ejaan">
+  <div class="meta">Ejaan · santai atau resmi</div>
+  <h2>Bahasa gaul dan bahasa baku</h2>
+  <p class="sapa">Menulis “gak” atau “banget” di chat itu wajar. Yang perlu dijaga hanya tempatnya: surat, tugas, dan surel resmi memakai bentuk baku.</p>
+<div class="tabel"><ul class="rows two"><li class="hd"><span>Sehari-hari</span><span>Baku</span></li><li><span>gak, nggak</span><span>tidak</span></li><li><span>banget</span><span>sekali, sangat</span></li><li><span>makasih</span><span>terima kasih</span></li><li><span>bikin</span><span>membuat</span></li><li><span>udah</span><span>sudah</span></li><li><span>cuma</span><span>hanya</span></li><li><span>kayak</span><span>seperti</span></li><li><span>gimana</span><span>bagaimana</span></li><li><span>kalo</span><span>kalau</span></li><li><span>emang</span><span>memang</span></li><li><span>ngobrol</span><span>mengobrol</span></li></ul></div><p class="lead" style="margin-top:1rem">Aturan praktis: untuk obrolan dengan teman, bebas. Untuk surel, tugas sekolah, dan surat resmi, pakai bentuk baku.</p>
+</article>
+
+<article class="art" id="padanan" data-cat="ejaan">
+  <div class="meta">Ejaan · kata asing dan padanannya</div>
+  <h2>Ternyata ada kata Indonesianya</h2>
+  <p class="sapa">Banyak kata asing yang kita pakai sehari-hari ternyata punya padanan resmi. Sebagian terdengar aneh dulu, sebagian sudah sering dipakai.</p>
+<div class="grid"><details><summary>download</summary><p>unduh</p></details><details><summary>upload</summary><p>unggah</p></details><details><summary>online</summary><p>daring (dalam jaringan)</p></details><details><summary>offline</summary><p>luring (luar jaringan)</p></details><details><summary>email</summary><p>surel (surat elektronik)</p></details><details><summary>selfie</summary><p>swafoto</p></details><details><summary>gadget</summary><p>gawai</p></details><details><summary>link</summary><p>pranala atau tautan</p></details><details><summary>website</summary><p>laman</p></details><details><summary>file</summary><p>berkas</p></details><details><summary>mouse</summary><p>tetikus</p></details><details><summary>browser</summary><p>peramban</p></details><details><summary>hacker</summary><p>peretas</p></details><details><summary>screenshot</summary><p>tangkapan layar</p></details></div>
+</article>
+
+<article class="art" id="imbuhan" data-cat="imbuhan">
+  <div class="meta">Imbuhan · rakit sendiri</div>
+  <h2>Mengapa “tulis” menjadi “menulis”, bukan “mentulis”?</h2>
+  <p class="sapa">Tidak ada yang bilang “mentulis”. Kita otomatis bilang “menulis”. Aturannya ada, dan di bawah kamu bisa mencobanya sendiri.</p>
+  <p class="lead">Awalan me- berubah bentuk mengikuti huruf pertama kata dasar. Pilih kata dasar dan lihat perubahannya.</p>
+  <div class="builder">
+    <div class="pick" id="pick" role="group" aria-label="Kata dasar"></div>
+    <div class="out" id="out" aria-live="polite"></div>
+    <div class="rule" id="rule"></div>
+  </div>
+</article>
+
+<article class="art" id="awalber" data-cat="imbuhan">
+  <div class="meta">Imbuhan · awalan ber-</div>
+  <h2>Mengapa “belajar”, bukan “berajar”?</h2>
+  <p class="sapa">Kenapa “bekerja” tapi “berlari”? Aturannya pendek, dengan satu pengecualian yang memang harus dihafal.</p>
+<div class="tabel"><ul class="rows kk"><li class="hd"><span>Kata dasar</span><span>Menjadi</span><span>Alasan</span></li><li><span>lari</span><span>berlari</span><span>ber- biasa</span></li><li><span>main</span><span>bermain</span><span>ber- biasa</span></li><li><span>kerja</span><span>bekerja</span><span>suku pertama berakhir -er</span></li><li><span>ternak</span><span>beternak</span><span>suku pertama berakhir -er</span></li><li><span>renang</span><span>berenang</span><span>huruf awal r, jadi be-</span></li><li><span>ajar</span><span>belajar</span><span>pengecualian</span></li></ul></div><p class="lead" style="margin:1rem 0">Sekarang coba sendiri.</p><div class="gbox" id="mx-ber" aria-live="polite"></div>
+</article>
+
+<article class="art" id="pelaku" data-cat="imbuhan">
+  <div class="meta">Imbuhan · awalan pe-</div>
+  <h2>Dari “tulis” menjadi “penulis”</h2>
+  <p class="sapa">Pola pe- hampir sama dengan me-. Kalau me- sudah paham, bagian ini tinggal mencocokkan.</p>
+<div class="tabel"><ul class="rows kk"><li class="hd"><span>Kata dasar</span><span>Menjadi</span><span>Alasan</span></li><li><span>tulis</span><span>penulis</span><span>t luluh</span></li><li><span>baca</span><span>pembaca</span><span>b tetap, jadi pem-</span></li><li><span>sapu</span><span>penyapu</span><span>s luluh</span></li><li><span>kirim</span><span>pengirim</span><span>k luluh</span></li><li><span>dengar</span><span>pendengar</span><span>d tetap, jadi pen-</span></li><li><span>pukul</span><span>pemukul</span><span>p luluh</span></li></ul></div><p class="lead" style="margin:1rem 0">Uji pemahamanmu.</p><div class="gbox" id="mx-pe" aria-live="polite"></div>
+</article>
+
+<article class="art" id="kalimat" data-cat="kalimat">
+  <div class="meta">Kalimat efektif · buang yang mubazir</div>
+  <h2>Kalimat ini terlalu boros kata. Bisa kamu lihat di mana?</h2>
+  <p class="sapa">Kalimat boros kata sering muncul waktu kita menulis cepat. Coba cari bagian yang sebenarnya tidak perlu.</p>
+  <p class="lead">Coba tebak bagian yang berlebihan, lalu buka jawabannya.</p>
+  <div id="mubazir"></div>
+</article>
+
+<article class="art" id="jenis" data-cat="kalimat">
+  <div class="meta">Kalimat · empat jenis</div>
+  <h2>Berita, tanya, perintah, atau seru?</h2>
+  <p class="sapa">Menurut fungsinya, kalimat dibagi empat: memberi kabar, bertanya, menyuruh, dan mengungkapkan perasaan.</p>
+<div class="ig"><details><summary>Kalimat berita</summary><p>Menyampaikan kabar, diakhiri titik. <i>Ibu memasak nasi goreng.</i></p></details><details><summary>Kalimat tanya</summary><p>Meminta jawaban, diakhiri tanda tanya. <i>Siapa yang memasak?</i></p></details><details><summary>Kalimat perintah</summary><p>Meminta orang melakukan sesuatu. <i>Tolong ambilkan garam.</i></p></details><details><summary>Kalimat seru</summary><p>Menyatakan perasaan kuat. <i>Wah, enak sekali!</i></p></details></div><p class="lead" style="margin:1rem 0">Kalimat berikut termasuk jenis apa?</p><div class="gbox" id="mx-jenis" aria-live="polite"></div>
+</article>
+
+<article class="art" id="sinonim" data-cat="kalimat">
+  <div class="meta">Kalimat · persamaan dan lawan kata</div>
+  <h2>Pintar, cerdas, dan lawannya</h2>
+  <p class="sapa">Kalau satu kata terus berulang, tulisan terasa datar. Mengenal sinonim dan antonim membantu mencari variasi.</p>
+<div class="ig"><details><summary>pandai</summary><p>Sinonim: pintar, cerdas. Antonim: bodoh.</p></details><details><summary>cantik</summary><p>Sinonim: elok, indah. Antonim: jelek.</p></details><details><summary>rajin</summary><p>Sinonim: tekun. Antonim: malas.</p></details><details><summary>cepat</summary><p>Sinonim: lekas. Antonim: lambat.</p></details><details><summary>senang</summary><p>Sinonim: gembira. Antonim: sedih.</p></details></div>
+</article>
+
+<article class="art" id="surel" data-cat="kalimat">
+  <div class="meta">Kalimat · menulis surel</div>
+  <h2>Surel yang sopan dan jelas</h2>
+  <p class="sapa">Menulis surel ke guru atau atasan sering terasa canggung. Polanya sebenarnya cuma empat langkah.</p>
+<div class="ig"><details><summary>1. Subjek yang jelas</summary><p>Tulis inti pesan dalam beberapa kata, misalnya <i>Permohonan izin tidak masuk, 12 November</i>. Jangan biarkan kosong.</p></details><details><summary>2. Salam pembuka</summary><p>Mulai dengan sapaan sopan: <i>Selamat pagi, Bu Rina.</i></p></details><details><summary>3. Isi yang ringkas</summary><p>Sebut siapa dirimu, apa keperluanmu, dan apa yang kamu harapkan, dalam beberapa kalimat pendek dan baku.</p></details><details><summary>4. Penutup yang santun</summary><p>Akhiri dengan <i>Terima kasih atas perhatian Ibu.</i> lalu cantumkan nama lengkap.</p></details></div>
+</article>
+
+<article class="art" id="di" data-cat="imbuhan">
+  <div class="meta">Satu kata, dua tugas</div>
+  <h2>“di” disambung atau dipisah?</h2>
+  <p class="sapa">Kata “di” kecil, tapi kesalahan penulisannya termasuk yang paling sering ditemukan.</p>
+  <p class="lead">Cara paling cepat: kalau “di” bisa diganti “ke” atau “dari”, berarti kata depan, jadi dipisah.</p>
+  <details><summary>di rumah, di sini, di Semarang</summary><p>Menunjukkan tempat, bisa diganti “ke rumah” atau “dari rumah”. Maka ditulis <span class="benar">terpisah</span>.</p></details>
+  <details><summary>dimakan, ditulis, dibaca</summary><p>Menunjukkan perbuatan yang dikenai sesuatu (kalimat pasif). Tidak bisa diganti “ke”. Maka ditulis <span class="benar">menyatu</span>: <i>Surat itu ditulis kemarin.</i></p></details>
+  <details><summary>Jebakan: “dimana” dan “disini”</summary><p>Keduanya <span class="salah">salah</span>. Tulis <span class="benar">di mana</span> dan <span class="benar">di sini</span>.</p></details>
+</article>
+
+<article class="art" id="asal" data-cat="sejarah">
+  <div class="meta">Sejarah · dari Melayu hingga bahasa persatuan</div>
+  <h2>Bagaimana bahasa Indonesia lahir?</h2>
+  <p class="sapa">Bahasa Indonesia tidak muncul tiba-tiba. Tabel ini merangkum tahap-tahapnya, dari prasasti sampai undang-undang.</p>
+  <div class="tabel"><ul class="rows kv"><li class="hd"><span>Tahun</span><span>Peristiwa</span></li><li><span><b>683</b></span><span>Prasasti Kedukan Bukit di Palembang ditulis dalam bahasa Melayu Kuno</span></li><li><span><b>Masa niaga</b></span><span>Bahasa Melayu menjadi bahasa penghubung antarpedagang di pelabuhan Nusantara</span></li><li><span><b>1901</b></span><span>Ejaan van Ophuijsen disusun</span></li><li><span><b>1917</b></span><span>Balai Pustaka berdiri dan menerbitkan bacaan berbahasa Melayu</span></li><li><span><b>1928</b></span><span>Sumpah Pemuda: pemuda berikrar menjunjung bahasa persatuan, bahasa Indonesia</span></li><li><span><b>1938</b></span><span>Kongres Bahasa Indonesia I diadakan di Solo</span></li><li><span><b>1945</b></span><span>UUD 1945 Pasal 36 menetapkan bahasa Indonesia sebagai bahasa negara</span></li><li><span><b>1972</b></span><span>Ejaan yang Disempurnakan (EYD) mulai dipakai</span></li><li><span><b>1988</b></span><span>Kamus Besar Bahasa Indonesia (KBBI) edisi pertama terbit</span></li><li><span><b>2009</b></span><span>UU Nomor 24 Tahun 2009 mengatur penggunaan bahasa Indonesia</span></li></ul></div>
+</article>
+
+<article class="art dark" id="sejarah" data-cat="sejarah">
+  <div class="meta">Sejarah · perjalanan ejaan</div>
+  <h2>Dari “djoeroe” sampai “juru”</h2>
+  <p class="sapa">Ejaan kita sudah berganti beberapa kali. Dulu orang menulis “djoeroe”, sekarang “juru”.</p>
+  <p class="lead">Cara kita menulis bahasa Indonesia sudah berganti beberapa kali.</p>
+  <div class="tl">
+    <div><b>1901</b><br>Ejaan van Ophuijsen. Bunyi “u” ditulis “oe”, “j” ditulis “dj”, sehingga muncul tulisan seperti <i>djoeroe</i>.</div>
+    <div><b>1928</b><br>Sumpah Pemuda, 28 Oktober: pemuda dari berbagai daerah berikrar menjunjung bahasa persatuan, bahasa Indonesia.</div>
+    <div><b>1945</b><br>UUD 1945 Pasal 36 menetapkan bahasa Indonesia sebagai bahasa negara.</div>
+    <div><b>1947</b><br>Ejaan Republik (Soewandi): “oe” diganti “u”, jadi <i>djuru</i>.</div>
+    <div><b>1972</b><br>Ejaan yang Disempurnakan (EYD): “dj” menjadi “j”, “tj” menjadi “c”, “j” menjadi “y”. Lahirlah <i>juru</i>, <i>cari</i>, <i>yakin</i>.</div>
+    <div><b>2015 dan 2022</b><br>Pedoman ejaan diperbarui lagi (PUEBI pada 2015, EYD Edisi V pada 2022).</div>
+  </div>
+  <p class="lead" style="margin-top:2rem">Beberapa huruf lama yang kini sudah hilang atau berganti:</p>
+  <div class="tl">
+    <div><b>oe → u</b><br><i>Soerat</i> menjadi <i>surat</i>, <i>boekoe</i> menjadi <i>buku</i>. Berubah sejak Ejaan Republik 1947.</div>
+    <div><b>dj → j</b><br><i>Djakarta</i> menjadi <i>Jakarta</i>, <i>djalan</i> menjadi <i>jalan</i>. Berubah pada EYD 1972.</div>
+    <div><b>tj → c</b><br><i>Tjinta</i> menjadi <i>cinta</i>, <i>tjari</i> menjadi <i>cari</i>. Berubah pada EYD 1972.</div>
+    <div><b>j → y</b><br><i>Jang</i> menjadi <i>yang</i>, <i>njanji</i> menjadi <i>nyanyi</i>. Berubah pada EYD 1972.</div>
+    <div><b>ch → kh</b><br><i>Chusus</i> menjadi <i>khusus</i>, <i>achir</i> menjadi <i>akhir</i>.</div>
+  </div>
+</article>
+
+<article class="art" id="kongres" data-cat="sejarah">
+  <div class="meta">Sejarah · tonggak dan lembaga</div>
+  <h2>Dari ikrar pemuda sampai kamus nasional</h2>
+  <p class="sapa">Selain ikrar tahun 1928, ada kongres, penerbit, dan kamus yang ikut menentukan arah bahasa Indonesia.</p>
+  <div class="ig">
+    <details><summary>Kongres Pemuda II dan Sumpah Pemuda (1928)</summary><p>Kongres berlangsung di Batavia pada 27–28 Oktober 1928. Para pemuda dari berbagai daerah mengikrarkan satu tanah air, satu bangsa, dan menjunjung bahasa persatuan, bahasa Indonesia. Sejak itu bahasa Melayu yang sudah lama dipakai sebagai bahasa penghubung punya nama baru dan tujuan baru.</p></details>
+    <details><summary>Mengapa bahasa Melayu yang dipilih?</summary><p>Bahasa Melayu sudah ratusan tahun menjadi bahasa penghubung antarpedagang di pelabuhan Nusantara. Strukturnya relatif sederhana dan tidak mengenal tingkatan bahasa seperti bahasa Jawa, sehingga mudah diterima banyak suku. Bahasa Melayu Riau menjadi dasar bahasa Indonesia.</p></details>
+    <details><summary>Balai Pustaka (1917)</summary><p>Lembaga penerbitan ini didirikan pemerintah Hindia Belanda dan menerbitkan banyak bacaan berbahasa Melayu. Dari sinilah novel-novel awal sastra Indonesia dikenal luas dan kebiasaan membaca dalam bahasa Melayu ikut menyebar.</p></details>
+    <details><summary>Kongres Bahasa Indonesia I (1938)</summary><p>Diadakan di Solo. Para peserta membahas cara membina dan mengembangkan bahasa Indonesia, termasuk soal ejaan, istilah, dan pengajaran bahasa.</p></details>
+    <details><summary>Kongres Bahasa Indonesia II (1954)</summary><p>Diadakan di Medan. Kongres ini melanjutkan pembahasan pembinaan bahasa, ejaan, dan peristilahan setelah Indonesia merdeka.</p></details>
+    <details><summary>UUD 1945 Pasal 36</summary><p>Ditetapkan pada 1945. Pasal ini menyatakan bahasa negara ialah bahasa Indonesia. Sejak itu bahasa Indonesia resmi dipakai dalam pemerintahan, pendidikan, dan dokumen negara.</p></details>
+    <details><summary>Ejaan yang Disempurnakan (1972)</summary><p>Diresmikan pada 16 Agustus 1972. Ejaan ini menyatukan cara menulis bahasa Indonesia dan bahasa Melayu di Malaysia pada banyak huruf, misalnya dj menjadi j dan tj menjadi c.</p></details>
+    <details><summary>Kamus Besar Bahasa Indonesia (1988)</summary><p>KBBI edisi pertama terbit pada 1988. Kamus ini menjadi rujukan resmi arti dan ejaan kata. Kini tersedia juga dalam bentuk daring, sehingga mudah dicek kapan saja.</p></details>
+    <details><summary>UU Nomor 24 Tahun 2009</summary><p>Undang-undang tentang Bendera, Bahasa, dan Lambang Negara serta Lagu Kebangsaan. Isinya mengatur penggunaan bahasa Indonesia di dokumen resmi, pidato kenegaraan, nama bangunan, dan media massa.</p></details>
+  </div>
+</article>
+
+<article class="art" id="kalender" data-cat="sejarah">
+  <div class="meta">Sejarah · hari penting</div>
+  <h2>Tanggal-tanggal penting</h2>
+  <p class="sapa">Beberapa tanggal yang berkaitan dengan bahasa dan aksara.</p>
+<div class="tabel"><ul class="rows kv"><li class="hd"><span>Tanggal</span><span>Peringatan</span></li><li><span>28 Oktober</span><span>Hari Sumpah Pemuda</span></li><li><span>Oktober</span><span>Bulan Bahasa dan Sastra, memperingati ikrar bahasa persatuan</span></li><li><span>21 Februari</span><span>Hari Bahasa Ibu Internasional (UNESCO)</span></li><li><span>8 September</span><span>Hari Aksara Internasional (UNESCO)</span></li></ul></div>
+</article>
+
+<article class="art" id="serapan" data-cat="sejarah">
+  <div class="meta">Kata serapan · tebak asal-usulnya</div>
+  <h2>Kata-kata “asli” yang ternyata pendatang</h2>
+  <p class="sapa">Banyak kata yang kita kira asli ternyata berasal dari bahasa lain. Buka tiap kotak untuk melihat contohnya.</p>
+  <p class="lead">Bahasa Indonesia tumbuh dari pertemuan dengan banyak bahasa lain. Ketuk tiap kotak untuk melihat contohnya.</p>
+  <div class="grid">
+    <details><summary>Dari Portugis</summary><p>sepatu (sapato), meja (mesa), bendera (bandeira), jendela (janela), keju (queijo)</p></details>
+    <details><summary>Dari Belanda</summary><p>kantor (kantoor), handuk (handdoek), kulkas (koelkast), gratis, rekening</p></details>
+    <details><summary>Dari Arab</summary><p>kursi, waktu, kitab, selamat, ilmu</p></details>
+    <details><summary>Dari Sanskerta</summary><p>bahasa, surga, cinta, manusia, raja</p></details>
+    <details><summary>Dari Tionghoa</summary><p>teko, lumpia, bihun, kecap, mi</p></details>
+    <details><summary>Dari bahasa daerah</summary><p>gotong royong (Jawa), rendang (Minang), bakal, dan masih banyak lagi</p></details>
+  </div>
+</article>
+
+<article class="art" id="fakta" data-cat="sejarah">
+  <div class="meta">Tahukah kamu</div>
+  <h2>Tiga keunikan yang jarang disadari</h2>
+  <p class="sapa">Tiga hal kecil tentang bahasa Indonesia yang jarang disadari.</p>
+  <details><summary>“Kami” dan “kita” itu beda</summary><p><b>Kami</b> tidak mencakup lawan bicara: <i>Kami akan pulang</i> (kamu tidak ikut). <b>Kita</b> mencakup lawan bicara: <i>Kita akan pulang</i> (kamu ikut). Banyak bahasa lain tidak membedakannya.</p></details>
+  <details><summary>Menghitung benda butuh kata penggolong</summary><p>seekor ikan, sebuah rumah, selembar kertas, sebutir telur, seorang guru, sehelai kain. Kita tidak bilang “satu ikan” dalam kalimat baku.</p></details>
+  <details><summary>Jamak cukup dengan mengulang kata</summary><p><i>buku</i> menjadi <i>buku-buku</i>. Tetapi kalau sudah ada kata “para” atau “banyak”, tidak perlu diulang: <span class="salah">para guru-guru</span> → <span class="benar">para guru</span>.</p></details>
+</article>
+
+<article class="art" id="peribahasa" data-cat="peribahasa">
+  <div class="meta">Peribahasa · tebak maknanya</div>
+  <h2>Arti beberapa peribahasa</h2>
+  <p class="sapa">Peribahasa memuat nasihat dalam satu kalimat pendek. Coba tebak maksud tiap peribahasa di bawah.</p>
+<p class="lead">Pilih arti yang paling tepat.</p><div class="gbox" id="mx-pb" aria-live="polite"></div>
+</article>
+
+<article class="art" id="ungkapan" data-cat="peribahasa">
+  <div class="meta">Peribahasa · ungkapan sehari-hari</div>
+  <h2>Kata yang artinya bukan seperti bunyinya</h2>
+  <p class="sapa">“Panjang tangan” bukan soal ukuran lengan. Buka kotaknya untuk melihat arti sebenarnya.</p>
+<div class="grid"><details><summary>panjang tangan</summary><p>suka mencuri</p></details><details><summary>besar kepala</summary><p>sombong</p></details><details><summary>keras kepala</summary><p>tidak mau menuruti nasihat</p></details><details><summary>tangan dingin</summary><p>pekerjaannya sering berhasil</p></details><details><summary>membanting tulang</summary><p>bekerja keras</p></details><details><summary>naik darah</summary><p>marah</p></details><details><summary>buah bibir</summary><p>bahan pembicaraan orang</p></details><details><summary>kembang desa</summary><p>gadis tercantik di desa</p></details></div>
+</article>
+
+<article class="art" id="pantun" data-cat="peribahasa">
+  <div class="meta">Pantun · empat baris penuh rima</div>
+  <h2>Pantun</h2>
+  <p class="sapa">Pantun terdiri atas empat baris: dua baris pertama pengantar, dua baris terakhir isi. Contohnya di bawah.</p>
+<div class="tabel"><p style="font-size:1.15rem;line-height:1.9"><i>Pagi-pagi pergi ke pasar,<br>Beli ikan dan sebakul padi.<br>Kalau mau menulis lancar,<br>Rajin membaca setiap hari.</i></p></div><div style="height:1rem"></div><div class="ig"><details><summary>Sampiran</summary><p>Baris pertama dan kedua. Isinya pengantar dan biasanya tidak berkaitan langsung dengan pesan.</p></details><details><summary>Isi</summary><p>Baris ketiga dan keempat. Di sinilah pesan yang sebenarnya.</p></details><details><summary>Rima</summary><p>Pola bunyi akhir baris. Pantun yang umum berpola a-b-a-b: <i>pasar</i> dan <i>lancar</i> sama bunyi akhirnya, begitu juga <i>padi</i> dan <i>hari</i>.</p></details></div><p class="lead" style="margin:1rem 0">Uji pengetahuanmu tentang pantun.</p><div class="gbox" id="mx-pantun" aria-live="polite"></div>
+</article>
+
+<article class="art" id="majas" data-cat="sastra">
+  <div class="meta">Sastra · gaya bahasa</div>
+  <h2>Majas</h2>
+  <p class="sapa">Majas adalah gaya bahasa yang membuat kalimat lebih hidup. Ada banyak jenisnya, ini lima yang paling sering muncul.</p>
+<div class="ig"><details><summary>Personifikasi</summary><p>Menganggap benda seperti manusia. <i>Angin berbisik di telingaku.</i></p></details><details><summary>Hiperbola</summary><p>Melebih-lebihkan. <i>Suaranya menggelegar sampai ke ujung dunia.</i></p></details><details><summary>Metafora</summary><p>Membandingkan langsung tanpa kata seperti. <i>Dia bintang kelas kami.</i></p></details><details><summary>Simile (perumpamaan)</summary><p>Membandingkan memakai kata seperti, bagai, atau bak. <i>Wajahnya putih seperti kapas.</i></p></details><details><summary>Ironi</summary><p>Menyindir dengan kata yang berlawanan dari maksudnya. <i>Rajin sekali kamu, jam sepuluh baru bangun.</i></p></details></div><p class="lead" style="margin:1rem 0">Kalimat berikut memakai majas apa?</p><div class="gbox" id="mx-majas" aria-live="polite"></div>
+</article>
+
+<article class="art" id="karya" data-cat="sastra">
+  <div class="meta">Sastra · jenis karya</div>
+  <h2>Puisi, cerpen, novel, atau drama?</h2>
+  <p class="sapa">Empat jenis karya sastra yang paling umum, beserta cirinya.</p>
+<div class="ig"><details><summary>Puisi</summary><p>Disusun dalam bait dan baris, bahasanya padat dan penuh makna kiasan.</p></details><details><summary>Cerpen</summary><p>Cerita pendek yang biasanya bisa dibaca sekali duduk, dengan satu konflik utama.</p></details><details><summary>Novel</summary><p>Cerita panjang dengan banyak tokoh dan peristiwa.</p></details><details><summary>Drama</summary><p>Karya yang ditulis untuk dipentaskan, berisi dialog antartokoh.</p></details></div><p class="lead" style="margin:1rem 0">Tebak jenis karyanya.</p><div class="gbox" id="mx-karya" aria-live="polite"></div>
+</article>
+
+<article class="art" id="unsur" data-cat="sastra">
+  <div class="meta">Sastra · unsur cerita</div>
+  <h2>Bedah cerita pendek: tokoh, latar, amanat</h2>
+  <p class="sapa">Baca cerita mini di bawah, lalu cari tokoh, latar, dan pesan yang ingin disampaikan.</p>
+<div class="tabel"><p style="font-size:1.1rem"><b>Pematang Sawah</b><br>Rina mendorong sepedanya melewati pematang sawah di desa Sukamaju. Hujan baru reda dan tanah licin sekali. Ia harus tiba di sekolah sebelum bel berbunyi karena hari itu ada ulangan. Kakinya penuh lumpur, tetapi ia tidak menyerah. Ia sampai tepat waktu, dan gurunya tersenyum bangga.</p></div><div class="ig"><details><summary>Tokoh</summary><p>Pelaku dalam cerita. Di sini: Rina.</p></details><details><summary>Latar</summary><p>Tempat, waktu, dan suasana. Di sini: pematang sawah di desa, sesudah hujan.</p></details><details><summary>Alur</summary><p>Urutan peristiwa: berangkat, melewati jalan licin, sampai tepat waktu.</p></details><details><summary>Konflik</summary><p>Masalah yang dihadapi tokoh. Di sini: jalan licin dan takut terlambat.</p></details><details><summary>Amanat</summary><p>Pesan untuk pembaca. Di sini: jangan menyerah menghadapi kesulitan.</p></details></div><p class="lead" style="margin:1rem 0">Jawab berdasarkan cerita tadi.</p><div class="gbox" id="mx-unsur" aria-live="polite"></div>
+</article>
+
+<article class="art" id="sastraid" data-cat="sastra">
+  <div class="meta">Sastra · sekilas Indonesia</div>
+  <h2>Beberapa judul yang sering disebut</h2>
+  <p class="sapa">Daftar singkat karya dan peristiwa sastra Indonesia, untuk yang ingin mulai membaca.</p>
+<div class="tabel"><ul class="rows kv"><li class="hd"><span>Tahun</span><span>Karya atau peristiwa</span></li><li><span>1917</span><span>Balai Pustaka berdiri dan menerbitkan bacaan</span></li><li><span>1922</span><span>Novel <i>Siti Nurbaya</i> karya Marah Rusli</span></li><li><span>1928</span><span>Novel <i>Salah Asuhan</i> karya Abdoel Moeis</span></li><li><span>1933</span><span>Majalah <i>Pujangga Baru</i> terbit</span></li><li><span>1980</span><span>Novel <i>Bumi Manusia</i> karya Pramoedya Ananta Toer</span></li><li><span>2005</span><span>Novel <i>Laskar Pelangi</i> karya Andrea Hirata</span></li></ul></div><p class="lead" style="margin-top:1rem">Daftar ini hanya sebagian kecil. Cari karya yang paling membuatmu penasaran.</p>
+</article>
+
+<article class="art" id="paragraf" data-cat="menulis">
+  <div class="meta">Menulis · paragraf</div>
+  <h2>Satu paragraf, satu gagasan</h2>
+  <p class="sapa">Satu paragraf sebaiknya hanya membahas satu gagasan, dan gagasan itu dinyatakan di kalimat utama.</p>
+<div class="ig"><details><summary>Kalimat utama</summary><p>Kalimat yang memuat gagasan pokok. Paragraf berkisar pada kalimat ini.</p></details><details><summary>Kalimat penjelas</summary><p>Kalimat yang menjelaskan, memberi contoh, atau menguatkan kalimat utama.</p></details><details><summary>Letak kalimat utama</summary><p>Di awal paragraf (deduktif), di akhir (induktif), atau di awal dan akhir (campuran).</p></details></div><p class="lead" style="margin:1rem 0">Perhatikan paragraf ini: <i>Membaca buku memberi banyak manfaat. Membaca menambah kosakata. Membaca juga melatih daya pikir.</i></p><div class="gbox" id="mx-paragraf" aria-live="polite"></div>
+</article>
+
+<article class="art" id="jenisparagraf" data-cat="menulis">
+  <div class="meta">Menulis · empat jenis paragraf</div>
+  <h2>Bercerita, melukiskan, menjelaskan, membujuk</h2>
+  <p class="sapa">Jenis paragraf ditentukan tujuan penulisnya: bercerita, melukiskan, menjelaskan, atau meyakinkan.</p>
+<div class="ig"><details><summary>Narasi</summary><p>Menceritakan rangkaian peristiwa. <i>Pagi itu Ibu membuka jendela, lalu menyiapkan sarapan.</i></p></details><details><summary>Deskripsi</summary><p>Melukiskan sesuatu dengan detail. <i>Pantai itu berpasir putih dengan ombak yang tenang.</i></p></details><details><summary>Eksposisi</summary><p>Menjelaskan atau memberi informasi. <i>Fotosintesis adalah proses tumbuhan membuat makanan.</i></p></details><details><summary>Argumentasi</summary><p>Meyakinkan pembaca dengan alasan. <i>Sebaiknya kita membaca setiap hari karena membaca menambah wawasan.</i></p></details></div><p class="lead" style="margin:1rem 0">Tebak jenis paragrafnya.</p><div class="gbox" id="mx-jp" aria-live="polite"></div>
+</article>
+
+<article class="art" id="penghubung" data-cat="menulis">
+  <div class="meta">Menulis · kata penghubung</div>
+  <h2>Kata penghubung: karena, sehingga, namun</h2>
+  <p class="sapa">Salah memilih kata penghubung bisa membuat hubungan antargagasan jadi keliru.</p>
+<div class="tabel"><ul class="rows kk"><li class="hd"><span>Kata</span><span>Menyatakan</span><span>Contoh</span></li><li><span>karena</span><span>sebab</span><span>Dia pulang karena sakit.</span></li><li><span>sehingga</span><span>akibat</span><span>Hujan deras sehingga jalan banjir.</span></li><li><span>tetapi, namun</span><span>pertentangan</span><span>Dia pandai, tetapi pemalu.</span></li><li><span>dan</span><span>tambahan</span><span>Ayah dan Ibu pergi.</span></li><li><span>jika, kalau</span><span>syarat</span><span>Jika rajin, kamu lulus.</span></li><li><span>agar</span><span>tujuan</span><span>Belajarlah agar lulus.</span></li></ul></div><p class="lead" style="margin:1rem 0">Pilih kata penghubung yang tepat.</p><div class="gbox" id="mx-penghubung" aria-live="polite"></div>
+</article>
+
+<article class="art" id="susun" data-cat="menulis">
+  <div class="meta">Menulis · susun paragraf</div>
+  <h2>Kalimatnya berantakan, bantu rapikan!</h2>
+  <p class="sapa">Kalimat-kalimat di bawah sudah diacak. Urutkan dengan mengetuknya satu per satu.</p>
+<div class="gbox" id="sg" aria-live="polite"></div>
+</article>
+
+<article class="art" id="cari" data-cat="cari">
+  <div class="meta">Cari · temukan cepat</div>
+  <h2>Cari kata atau topik apa saja</h2>
+  <p class="sapa">Mau memeriksa satu kata? Ketik di kolom di bawah.</p>
+  <p class="lead">Hasil diambil dari semua artikel dan kamus mini di Legacy08. Ketuk hasil untuk membukanya.</p>
+  <input id="q" type="search" placeholder="Ketik kata atau topik…" aria-label="Cari kata atau topik">
+  <div class="chips" id="sug"></div>
+  <div id="hasil" aria-live="polite"></div>
+</article>
+
+<article class="art" id="game" data-cat="game">
+  <div class="meta">Tebak-tebakan · main sambil belajar</div>
+  <h2>Pilih permainanmu</h2>
+  <p class="sapa">Lima permainan, semuanya soal acak, jadi tiap kali main isinya sedikit berbeda. Salah tidak ada hukumannya.</p>
+  <div class="chips" role="group" aria-label="Pilih permainan">
+    <button class="chip" data-g="0" aria-pressed="true">Teka-teki</button>
+    <button class="chip" data-g="1" aria-pressed="false">Huruf acak</button>
+    <button class="chip" data-g="2" aria-pressed="false">Betul atau ngawur</button>
+    <button class="chip" data-g="3" aria-pressed="false">Mana yang benar</button>
+    <button class="chip" data-g="4" aria-pressed="false">Lanjutkan peribahasa</button>
+  </div>
+  <div class="gbox" id="gbox" aria-live="polite"></div>
+</article>
+
+<article class="art" id="kuis" data-cat="kuis">
+  <div class="quiz">
+    <h2>Kuis penutup: sudah paham?</h2>
+  <p class="sapa">Soal-soalnya diambil dari semua materi di atas. Kunci jawaban muncul di akhir.</p>
+    <div id="qbox"></div>
+  </div>
+</article>
+</main>
+
+<footer>Legacy08 · Rujukan ejaan: KBBI dan pedoman ejaan resmi.</footer>
+
+<script>
+const $=s=>document.querySelector(s);
+/* Kata hari ini */
+const W=[
+ {k:"gawai",t:"perangkat elektronik kecil, padanan kata gadget",e:"Matikan gawai saat makan malam."},
+ {k:"unduh",t:"mengambil berkas dari internet, padanan download",e:"Unduh aplikasinya lewat toko resmi."},
+ {k:"swafoto",t:"foto diri sendiri, padanan selfie",e:"Ia mengambil swafoto di depan candi."},
+ {k:"daring",t:"terhubung ke jaringan internet, kependekan dari dalam jaringan",e:"Kelas daring dimulai pukul tujuh."},
+ {k:"pranala",t:"tautan, padanan link",e:"Klik pranala di bawah artikel ini."},
+ {k:"gotong royong",t:"bekerja bersama-sama tanpa pamrih",e:"Warga bergotong royong membersihkan selokan."}];
+let wi=Math.floor(Math.random()*W.length);
+function showW(){const w=W[wi];$("#kw").textContent=w.k;$("#kt").textContent=w.t;$("#ke").textContent="“"+w.e+"”"}
+$("#kb").onclick=()=>{wi=(wi+1)%W.length;showW()};showW();
+
+/* Menu dan filter */
+function show(f,ns){document.querySelectorAll("[data-f]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.f===f));
+ document.querySelectorAll("[data-cat]").forEach(a=>{const h=a.dataset.cat!==f;a.classList.toggle("hide",h);a.classList.remove("masuk");if(!h){void a.offsetWidth;a.classList.add("masuk")}});
+ if(!ns)scrollTo({top:$("main").offsetTop-60,behavior:"smooth"});
+ if(f==="cari")$("#q").focus({preventScroll:true})}
+document.querySelectorAll("[data-f]").forEach(c=>c.onclick=()=>show(c.dataset.f));
+
+/* Baku atau tidak */
+const P=[["apotek","apotik","Dari kata Belanda apotheek. Bentuk bakunya apotek."],
+["analisis","analisa","Serapan dari analysis. Bentuk bakunya analisis."],
+["risiko","resiko","Dari kata risico. Bentuk bakunya risiko."],
+["nasihat","nasehat","Ditulis nasihat menurut KBBI."],
+["silakan","silahkan","Dari kata sila ditambah -kan, jadi silakan."],
+["izin","ijin","Ditulis izin menurut KBBI."],
+["praktik","praktek","Bentuk bakunya praktik."],
+["antre","antri","Bentuk bakunya antre, juga mengantre."]];
+let sc=0,done=0;
+P.forEach(([b,s,n])=>{
+ const flip=Math.random()<.5,o=flip?[s,b]:[b,s];
+ const d=document.createElement("div");d.className="pair";
+ d.innerHTML='<div class="opts"></div><p></p>';
+ o.forEach(w=>{const bt=document.createElement("button");bt.textContent=w;
+  bt.onclick=()=>{if(d.dataset.d)return;d.dataset.d=1;done++;
+   const right=w===b;if(right)sc++;
+   d.querySelectorAll("button").forEach(x=>{x.disabled=true;x.className=x.textContent===b?"ok":(x===bt?"no":"")});
+   d.querySelector("p").textContent=(right?"Tepat. ":"Belum tepat. ")+n;
+   $("#skorBaku").textContent=done===P.length?"Skormu: "+sc+" dari "+P.length+(sc>=6?". Mantap!":". Baca lagi catatannya, lalu coba lagi."):"Terjawab "+done+" dari "+P.length};
+  d.firstChild.appendChild(bt)});
+ $("#pairs").appendChild(d)});
+
+/* Pembentuk me- */
+const K=["tulis","pukul","sapu","kirim","beli","dengar","gambar","ambil","lihat","cari","tarik","hitung","cat"];
+function me(w){const f=w[0];
+ if(w==="cat")return["menge","cat","Kata dasar satu suku kata mendapat menge-: mengecat."];
+ if("lmnrwy".includes(f))return["me",w,"Huruf awal "+f+": cukup tambah me-."];
+ if("bfv".includes(f))return["mem",w,"Huruf awal "+f+": awalan menjadi mem-."];
+ if(f==="p")return["mem",w.slice(1),"Huruf p luluh (hilang): me- + p menjadi mem-."];
+ if("cdjz".includes(f))return["men",w,"Huruf awal "+f+": awalan menjadi men-."];
+ if(f==="t")return["men",w.slice(1),"Huruf t luluh (hilang): me- + t menjadi men-."];
+ if(f==="s")return["meny",w.slice(1),"Huruf s luluh (hilang): me- + s menjadi meny-."];
+ if(f==="k")return["meng",w.slice(1),"Huruf k luluh (hilang): me- + k menjadi meng-."];
+ return["meng",w,"Huruf awal "+f+": awalan menjadi meng-."]}
+K.forEach(w=>{const b=document.createElement("button");b.textContent=w;b.setAttribute("aria-pressed","false");
+ b.onclick=()=>{document.querySelectorAll("#pick button").forEach(x=>x.setAttribute("aria-pressed",x===b));
+  const[a,r,t]=me(w);$("#out").innerHTML="me- + "+w+" → "+a+"<em>"+r+"</em>";$("#rule").textContent=t};
+ $("#pick").appendChild(b)});
+$("#pick button").click();
+
+/* Kalimat mubazir */
+[["Para siswa-siswa berkumpul di lapangan.","Para siswa berkumpul di lapangan.","“Para” sudah menyatakan jamak, jadi tidak perlu diulang."],
+["Dia belajar agar supaya lulus ujian.","Dia belajar agar lulus ujian.","“Agar” dan “supaya” artinya sama. Pakai salah satu."],
+["Pemandangan itu sangat indah sekali.","Pemandangan itu sangat indah.","“Sangat” dan “sekali” sama-sama menguatkan. Pakai salah satu."],
+["Banyak turis-turis berkunjung ke Borobudur.","Banyak turis berkunjung ke Borobudur.","“Banyak” sudah menyatakan jumlah lebih dari satu."],
+["Kita harus mundur ke belakang.","Kita harus mundur.","“Mundur” sudah berarti bergerak ke belakang."]].forEach(([a,b,c])=>{
+ const d=document.createElement("details");
+ d.innerHTML="<summary>"+a+"</summary><p><span class='benar'>"+b+"</span><br>"+c+"</p>";
+ $("#mubazir").appendChild(d)});
+
+/* Kuis */
+const Q=[["Penulisan yang baku adalah…",["ijin","izin","idzin"],1,"Menurut KBBI, bentuk bakunya izin."],
+["Penulisan yang benar adalah…",["Kami tinggal dirumah nenek.","Kami tinggal di rumah nenek."],1,"“di” yang menunjukkan tempat ditulis terpisah."],
+["me- + tulis menjadi…",["mentulis","menulis","menyulis"],1,"Huruf t luluh, jadi menulis."],
+["Sumpah Pemuda diikrarkan pada tahun…",["1908","1928","1945"],1,"Tanggal 28 Oktober 1928."],
+["“Kita” dalam bahasa Indonesia berarti…",["tidak termasuk lawan bicara","termasuk lawan bicara","hanya satu orang"],1,"“Kita” mencakup lawan bicara, berbeda dari “kami”."],
+["Unsur kalimat yang menyatakan perbuatan disebut…",["Subjek","Predikat","Keterangan"],1,"Predikat menyatakan perbuatan atau keadaan."],
+["Prasasti Kedukan Bukit ditulis dalam bahasa…",["Melayu Kuno","Jawa Kuno","Arab"],0,"Prasasti tahun 683 itu memakai bahasa Melayu Kuno."],
+["Penulisan yang benar adalah…",["Baca lah buku itu.","Bacalah buku itu."],1,"Partikel -lah ditulis menyatu dengan kata di depannya."],
+["Bentuk baku dari “resiko” adalah…",["risiko","resiko","riziko"],0,"Bentuk bakunya risiko."],
+["me- + sapu menjadi…",["mensapu","mesapu","menyapu"],2,"Huruf s luluh, jadi menyapu."],
+["Kalimat yang hemat kata adalah…",["Dia belajar agar supaya lulus.","Dia belajar agar lulus."],1,"“Agar” dan “supaya” artinya sama, cukup pakai salah satu."],
+["Kata “sepatu” diserap dari bahasa…",["Belanda","Arab","Portugis"],2,"Sepatu berasal dari kata sapato dalam bahasa Portugis."],
+["Ejaan yang Disempurnakan (EYD) mulai dipakai pada tahun…",["1947","1972","2015"],1,"EYD diresmikan pada 1972."],
+["Kata yang dibaca sama dari depan dan belakang disebut…",["Palindrom","Sinonim","Akronim"],0,"Contohnya katak, malam, dan ibu."],
+["Kalimat yang subjeknya jelas adalah…",["Dalam rapat itu membahas anggaran.","Rapat itu membahas anggaran."],1,"Subjek tidak boleh diawali kata depan seperti dalam atau di."],
+["Bahasa Indonesia ditetapkan sebagai bahasa negara dalam…",["UUD 1945 Pasal 36","Sumpah Pemuda 1928","EYD 1972"],0,"Tertulis di UUD 1945 Pasal 36."],
+["Kata “mempengaruhi” yang baku ditulis…",["mempengaruhi","memengaruhi","mengpengaruhi"],1,"Huruf p luluh, jadi memengaruhi."],
+["Kamus Besar Bahasa Indonesia (KBBI) pertama terbit pada…",["1917","1938","1988"],2,"KBBI edisi pertama terbit tahun 1988."]];
+let qi=0,qs=0,qa=[];
+function renderQ(){const b=$("#qbox");
+ if(qi>=Q.length){b.innerHTML='<div class="q">Skor akhirmu: '+qs+' dari '+Q.length+'. '+(qs>=Math.ceil(Q.length*0.6)?"Lumayan, dasarnya sudah kuat.":"Belum maksimal. Baca ulang artikelnya lalu coba lagi.")+'</div><button class="btn" style="background:#fff;color:var(--ink)" id="ul">Ulangi kuis</button><div class="kunci"></div>';
+  $("#ul").onclick=()=>{qi=0;qs=0;qa=[];renderQ()};const k=b.querySelector(".kunci");k.innerHTML="<h3>Kunci jawaban</h3>";Q.forEach(([q,o,c,n],j)=>{const d=document.createElement("div");d.className="kj";d.innerHTML="<b></b><span></span><em></em>";d.children[0].textContent=(j+1)+". "+q;d.children[1].textContent="Jawaban: "+o[c]+(qa[j]===c?" (jawabanmu benar)":" (jawabanmu: "+o[qa[j]]+")");d.children[2].textContent=n;k.appendChild(d)});return}
+ const[q,o,c,n]=Q[qi];
+ b.innerHTML='<div>Pertanyaan '+(qi+1)+' dari '+Q.length+'</div><div class="q">'+q+'</div><div class="a"></div><div class="fb" aria-live="polite"></div>';
+ o.forEach((t,i)=>{const x=document.createElement("button");x.textContent=t;
+  x.onclick=()=>{b.querySelectorAll("button").forEach((y,j)=>{y.disabled=true;if(j===c)y.className="ok";else if(y===x)y.className="no"});
+   if(i===c)qs++;qa[qi]=i;b.querySelector(".fb").innerHTML=(i===c?"Benar. ":"Belum tepat. Jawaban yang benar: <b>"+o[c]+"</b>. ")+n+'<br><button class="btn" style="background:#fff;color:var(--ink)" id="nx">'+(qi===Q.length-1?"Lihat skor":"Lanjut")+'</button>';
+   $("#nx").onclick=()=>{qi++;renderQ()}};
+  b.querySelector(".a").appendChild(x)})}
+renderQ();
+
+/* Mini kuis pilihan ganda untuk artikel */
+function mini(id,items){const b=$("#"+id);if(!b)return;let i=0,s=0;
+ const r=()=>{if(i>=items.length){b.innerHTML='<div class="gq">Skormu: '+s+' dari '+items.length+'</div><button class="btn">Main lagi</button>';b.querySelector("button").onclick=()=>{i=0;s=0;r()};return}
+  const[q,o,c,n]=items[i];
+  b.innerHTML='<div class="gq"></div><div class="gh"></div><div class="mc"></div><div class="gf"></div>';
+  b.querySelector(".gq").textContent=q;b.querySelector(".gh").textContent="Soal "+(i+1)+" dari "+items.length+". Skor: "+s;
+  const m=o.map((t,k)=>({t,ok:k===c})).sort(()=>Math.random()-.5),box=b.querySelector(".mc"),f=b.querySelector(".gf");
+  m.forEach(x=>{const y=document.createElement("button");y.className="opt";y.textContent=x.t;
+   y.onclick=()=>{box.querySelectorAll("button").forEach((z,j)=>{z.disabled=true;if(m[j].ok)z.classList.add("ok");else if(z===y)z.classList.add("no")});
+    if(x.ok)s++;f.textContent=(x.ok?"Benar! ":"Belum tepat. Jawaban yang benar: "+o[c]+". ")+n+" ";
+    const nb=document.createElement("button");nb.className="btn";nb.textContent=i===items.length-1?"Lihat skor":"Lanjut";nb.onclick=()=>{i++;r()};f.appendChild(nb)};
+   box.appendChild(y)})};r()}
+const PB=[["Air beriak tanda tak dalam",["Orang yang banyak bicara biasanya kurang ilmu","Sungai yang dangkal mudah dilewati","Air yang tenang pasti bersih"],0,"Orang yang berilmu cenderung tenang, sedangkan yang banyak bicara sering kurang isi."],
+["Ada gula ada semut",["Tempat yang menguntungkan banyak didatangi orang","Semut suka makanan manis","Gula harus disimpan rapat"],0,"Di mana ada keuntungan, di situ orang berdatangan."],
+["Berat sama dipikul, ringan sama dijinjing",["Bekerja sama dalam suka dan duka","Membawa barang secukupnya","Pekerjaan berat harus dihindari"],0,"Pekerjaan dibagi bersama, baik yang berat maupun yang ringan."],
+["Sedia payung sebelum hujan",["Bersiap sebelum sesuatu terjadi","Membeli payung saat musim hujan","Takut kehujanan"],0,"Persiapan lebih baik sebelum masalah datang."],
+["Tong kosong nyaring bunyinya",["Orang yang kurang ilmu biasanya banyak bicara","Tong bagus selalu berbunyi keras","Barang kosong itu ringan"],0,"Sama dengan air beriak tanda tak dalam."],
+["Rajin pangkal pandai",["Rajin belajar membuat seseorang pandai","Orang pandai pasti rajin","Pandai adalah bakat sejak lahir"],0,"Ketekunan adalah awal dari kepandaian."],
+["Bagai pinang dibelah dua",["Sangat mirip","Terpisah jauh","Sama-sama manis"],0,"Dua hal yang rupanya hampir sama persis."],
+["Di mana bumi dipijak, di situ langit dijunjung",["Menyesuaikan diri dengan adat tempat kita berada","Selalu menghormati langit","Tinggal di satu tempat saja"],0,"Kita perlu menghargai adat dan aturan setempat."]];
+mini("mx-pb",PB);
+mini("mx-kapital",[["Pilih penulisan yang benar.",["Saya akan ke Semarang hari Senin.","Saya akan ke semarang hari senin."],0,"Nama tempat dan nama hari berhuruf kapital."],
+["Pilih penulisan yang benar.",["Ibu membeli apel di Pasar Johar.","ibu membeli apel di pasar johar."],0,"Awal kalimat dan nama tempat berhuruf kapital."],
+["Pilih penulisan yang benar.",["Dia fasih berbicara bahasa Jawa.","Dia fasih berbicara bahasa jawa."],0,"Nama bahasa berhuruf kapital, sedangkan kata “bahasa” tidak."],
+["Pilih penulisan yang benar.",["Ayah bertanya, “Kapan kamu pulang?”","Ayah bertanya, “kapan kamu pulang?”"],0,"Huruf pertama ucapan langsung ditulis kapital."],
+["Pilih penulisan yang benar.",["Adik membaca buku di perpustakaan.","Adik Membaca Buku di Perpustakaan."],0,"Kata biasa di tengah kalimat tidak berkapital."],
+["Pilih penulisan yang benar.",["Dia lahir pada bulan Agustus.","Dia lahir pada bulan agustus."],0,"Nama bulan berhuruf kapital."]]);
+mini("mx-ber",[["ber- + kerja menjadi…",["bekerja","berkerja","bekkerja"],0,"Suku pertama kerja berakhir -er, jadi ber- menjadi be-."],
+["ber- + ajar menjadi…",["belajar","berajar","bejar"],0,"Ini pengecualian yang harus dihafal."],
+["ber- + lari menjadi…",["berlari","belari","berelari"],0,"Tidak ada aturan khusus, cukup tambahkan ber-."],
+["ber- + renang menjadi…",["berenang","berrenang","belenang"],0,"Huruf awal r, jadi ber- menjadi be-."]]);
+mini("mx-pe",[["pe- + tulis menjadi…",["penulis","pentulis","petulis"],0,"Huruf t luluh, jadi penulis."],
+["pe- + baca menjadi…",["pembaca","penbaca","pebaca"],0,"Huruf b tetap, awalan menjadi pem-."],
+["pe- + kirim menjadi…",["pengirim","penkirim","pekirim"],0,"Huruf k luluh, jadi pengirim."],
+["pe- + sapu menjadi…",["penyapu","pensapu","pesapu"],0,"Huruf s luluh, jadi penyapu."]]);
+mini("mx-jenis",[["Tutup pintunya sekarang.",["Kalimat perintah","Kalimat tanya","Kalimat berita"],0,"Kalimat ini meminta orang melakukan sesuatu."],
+["Kapan kamu berangkat?",["Kalimat tanya","Kalimat seru","Kalimat berita"],0,"Kalimat ini meminta jawaban."],
+["Bapak sudah tiba di Semarang.",["Kalimat berita","Kalimat perintah","Kalimat seru"],0,"Kalimat ini menyampaikan kabar."],
+["Alangkah indahnya pantai ini!",["Kalimat seru","Kalimat tanya","Kalimat berita"],0,"Kalimat ini menyatakan perasaan kuat."]]);
+mini("mx-pantun",[["Dua baris pertama pantun disebut…",["Sampiran","Isi","Judul"],0,"Sampiran adalah baris pengantar."],
+["Satu bait pantun terdiri atas berapa baris?",["Empat","Dua","Enam"],0,"Satu bait pantun terdiri atas empat baris."],
+["Pesan utama pantun terdapat pada…",["Baris ketiga dan keempat","Baris pertama dan kedua","Hanya baris pertama"],0,"Dua baris terakhir adalah isi."],
+["Pola rima pantun yang umum adalah…",["a-b-a-b","a-b-c-d","a-b-b-c"],0,"Baris 1 dan 3 sama bunyi akhir, begitu pula baris 2 dan 4."]]);
+
+/* Sastra, menulis, arena */
+mini("mx-majas",[["“Angin berbisik di telingaku.”",["Personifikasi","Hiperbola","Ironi"],0,"Angin diperlakukan seperti manusia yang bisa berbisik."],
+["“Suaranya menggelegar sampai ke ujung dunia.”",["Hiperbola","Metafora","Simile"],0,"Melebih-lebihkan keadaan yang sebenarnya."],
+["“Dia bintang kelas kami.”",["Metafora","Simile","Personifikasi"],0,"Membandingkan langsung tanpa kata seperti atau bagai."],
+["“Wajahnya putih seperti kapas.”",["Simile","Metafora","Ironi"],0,"Memakai kata pembanding seperti."],
+["“Rajin sekali kamu, jam sepuluh baru bangun.”",["Ironi","Hiperbola","Personifikasi"],0,"Memuji padahal maksudnya menyindir."]]);
+mini("mx-karya",[["Karya prosa pendek yang biasanya bisa dibaca sekali duduk adalah…",["Cerpen","Novel","Drama"],0,"Itulah cerita pendek, disingkat cerpen."],
+["Karya yang ditulis untuk dipentaskan dan berisi dialog adalah…",["Drama","Puisi","Novel"],0,"Drama dipentaskan oleh para pemeran."],
+["Karya prosa panjang dengan banyak tokoh dan peristiwa adalah…",["Novel","Cerpen","Puisi"],0,"Novel panjang dan kompleks."],
+["Karya yang tersusun dalam bait dan baris adalah…",["Puisi","Novel","Drama"],0,"Bait dan baris adalah ciri puisi."]]);
+mini("mx-unsur",[["Siapa tokoh utama dalam cerita “Pematang Sawah”?",["Rina","Guru","Ibu"],0,"Rina adalah pelaku utama."],
+["Latar tempat cerita itu adalah…",["Pematang sawah di desa","Kota besar","Pantai"],0,"Rina melewati pematang sawah di desa Sukamaju."],
+["Konflik yang dihadapi Rina adalah…",["Jalan licin dan takut terlambat","Kehilangan sepeda","Bertengkar dengan teman"],0,"Tanah licin dan bel hampir berbunyi."],
+["Amanat yang paling tepat dari cerita itu adalah…",["Jangan menyerah menghadapi kesulitan","Hujan itu menyebalkan","Bersepeda lebih baik daripada berjalan"],0,"Rina tetap berusaha meski kakinya berlumpur."]]);
+mini("mx-paragraf",[["Kalimat utama paragraf tadi adalah…",["Membaca buku memberi banyak manfaat.","Membaca menambah kosakata.","Membaca juga melatih daya pikir."],0,"Kalimat pertama memuat gagasan pokok, sisanya menjelaskan."],
+["Letak kalimat utama paragraf tadi menunjukkan paragraf…",["Deduktif (di awal)","Induktif (di akhir)","Campuran"],0,"Kalimat utama di awal, jadi deduktif."],
+["Fungsi “Membaca menambah kosakata.” adalah sebagai…",["Kalimat penjelas","Kalimat utama","Judul"],0,"Kalimat itu menjelaskan manfaat yang disebut di awal."]]);
+mini("mx-jp",[["“Pantai itu berpasir putih dengan ombak yang tenang.”",["Deskripsi","Narasi","Argumentasi"],0,"Kalimat itu melukiskan keadaan."],
+["“Pagi itu Ibu membuka jendela, lalu menyiapkan sarapan.”",["Narasi","Deskripsi","Eksposisi"],0,"Berisi urutan peristiwa."],
+["“Fotosintesis adalah proses tumbuhan membuat makanan.”",["Eksposisi","Narasi","Argumentasi"],0,"Memberi penjelasan atau informasi."],
+["“Sebaiknya kita membaca setiap hari karena membaca menambah wawasan.”",["Argumentasi","Deskripsi","Narasi"],0,"Mengajak dan memberi alasan."]]);
+mini("mx-penghubung",[["Dia tidak masuk sekolah ___ sakit.",["karena","sehingga","namun"],0,"Menyatakan sebab."],
+["Hujan turun deras ___ jalanan banjir.",["sehingga","karena","agar"],0,"Menyatakan akibat."],
+["Dia pandai, ___ pemalu.",["tetapi","karena","dan"],0,"Menyatakan pertentangan."],
+["Belajarlah ___ kamu lulus ujian.",["agar","sehingga","tetapi"],0,"Menyatakan tujuan."],
+["___ rajin berlatih, kamu pasti bisa.",["Jika","Namun","Sehingga"],0,"Menyatakan syarat."]]);
+
+/* Susun paragraf */
+const SU=[["Pagi itu langit cerah sekali.","Ibu membuka jendela dan menghirup udara segar.","Setelah itu Ibu menyiapkan sarapan untuk keluarga.","Aroma nasi goreng pun memenuhi dapur."],
+["Membaca buku memberi banyak manfaat.","Pertama, membaca menambah kosakata.","Kedua, membaca melatih daya pikir.","Karena itu, biasakan membaca setiap hari."],
+["Kemarin kami berkunjung ke perpustakaan kota.","Di pintu masuk, petugas menyapa dengan ramah.","Kami lalu memilih buku dan duduk membaca.","Menjelang sore, kami pulang dengan hati senang."]];
+(function(){const b=$("#sg");let n=-1,ch,pool;
+ const start=()=>{n=(n+1)%SU.length;ch=[];pool=SU[n].map((t,o)=>({t,o})).sort(()=>Math.random()-.5);draw()};
+ function draw(){b.innerHTML='<div class="gq">Susun menjadi paragraf yang padu</div><div class="gh">Ketuk kalimat sesuai urutan yang benar. Paragraf '+(n+1)+' dari '+SU.length+'.</div><div class="sus"><div class="po"></div><ol class="ch"></ol></div><div class="gf"></div>';
+  const po=b.querySelector(".po"),ol=b.querySelector(".ch"),f=b.querySelector(".gf");
+  pool.filter(x=>!ch.includes(x)).forEach(x=>{const y=document.createElement("button");y.className="opt";y.textContent=x.t;y.style.marginBottom=".5rem";y.style.display="block";y.onclick=()=>{ch.push(x);draw()};po.appendChild(y)});
+  ch.forEach(x=>{const li=document.createElement("li");li.textContent=x.t;ol.appendChild(li)});
+  const bt=(t,fn)=>{const k=document.createElement("button");k.className="btn";k.textContent=t;k.onclick=fn;k.style.marginRight=".5rem";f.appendChild(k)};
+  if(ch.length===pool.length){const ok=ch.every((x,i)=>x.o===i);f.append(ok?"Tepat! Paragrafmu runtut. ":"Belum runtut. Petunjuk: cari dulu kalimat pembuka dan kalimat penutupnya, lalu coba lagi. ");
+   if(ok)bt("Paragraf lain",start);else bt("Ulangi",()=>{ch=[];draw()});}
+  else if(ch.length)bt("Mulai lagi",()=>{ch=[];draw()})}
+ start()})();
+
+/* Pencarian */
+const IDX=[];
+document.querySelectorAll("article.art h2").forEach(h=>IDX.push({t:h.textContent,s:"Artikel di Legacy08",el:h.closest("article")}));
+document.querySelectorAll("details").forEach(d=>IDX.push({t:(d.querySelector("summary .t")||d.querySelector("summary")).textContent,s:d.querySelector("p").textContent,x:d.textContent,el:d}));
+P.forEach(([b,s,n])=>IDX.push({t:b+" (bukan "+s+")",s:n,el:$("#ejaan")}));
+W.forEach(w=>IDX.push({t:w.k,s:w.t,el:$(".kata")}));
+PB.forEach(([a,o,c,n])=>IDX.push({t:a,s:o[c]+". "+n,el:$("#peribahasa")}));
+function cari(){const q=$("#q").value.trim().toLowerCase(),h=$("#hasil");h.innerHTML="";if(!q)return;
+ const r=IDX.filter(x=>(x.t+" "+x.s+" "+(x.x||"")).toLowerCase().includes(q)).slice(0,8);
+ if(!r.length){h.textContent="Tidak ada hasil untuk “"+q+"”. Coba kata lain.";return}
+ r.forEach(x=>{const b=document.createElement("button");b.className="hit";b.innerHTML="<b></b><span></span>";
+  b.firstChild.textContent=x.t;b.lastChild.textContent=x.s.slice(0,110);
+  b.onclick=()=>{const c=x.el.closest("[data-cat]");if(c)show(c.dataset.cat,1);if(x.el.tagName==="DETAILS")x.el.open=true;setTimeout(()=>x.el.scrollIntoView({behavior:"smooth",block:"center"}),60)};
+  h.appendChild(b)})}
+$("#q").oninput=cari;
+["izin","Portugis","di","kita","jamak","unduh"].forEach(t=>{const c=document.createElement("button");c.className="chip";c.textContent=t;
+ c.onclick=()=>{$("#q").value=t;cari()};$("#sug").appendChild(c)});
+
+/* Permainan */
+const acak=a=>[...a].sort(()=>Math.random()-.5);
+const BENAR=["Benar.","Tepat.","Nah, itu dia.","Betul.","Mantap."];
+const SALAH=["Belum.","Bukan itu.","Hampir.","Yah, meleset.","Kurang pas."];
+const pilih=a=>a[Math.floor(Math.random()*a.length)];
+function komentar(s,n){const r=s/n;
+ if(r===1)return "Sempurna. Kamu tidak perlu main lagi, tapi pasti tetap mau.";
+ if(r>=.7)return "Bagus. Tinggal beberapa yang masih bikin ragu.";
+ if(r>=.4)return "Lumayan. Coba sekali lagi, soalnya diacak.";
+ return "Belum rezeki kali ini. Baca dulu materi di Info, lalu balik lagi."}
+
+/* Teka-teki: [pertanyaan, pilihan, indeks benar, catatan] */
+const R2=[["Makin diisi makin ringan, sampai bisa terbang. Apa itu?",["Balon","Karung","Dompet"],0,"Balon. Makin banyak udara di dalamnya, makin mau melayang."],
+["Punya banyak gigi tapi tidak pernah makan. Dipakai tiap pagi di depan cermin.",["Sisir","Gergaji","Resleting"],0,"Sisir. Gergaji juga bergigi, tapi tidak dipakai di depan cermin."],
+["Punya kaki tapi tidak bisa berjalan.",["Meja","Awan","Pelangi"],0,"Meja. Kata ini dipinjam dari bahasa Portugis, mesa."],
+["Makin banyak kamu ambil, makin besar dia.",["Lubang","Gunung","Bayangan"],0,"Lubang. Tanah diambil, lubangnya melebar."],
+["Selalu akan datang, tapi tidak pernah benar-benar tiba.",["Besok","Hujan","Tamu"],0,"Besok. Begitu tiba, namanya sudah berubah jadi hari ini."],
+["Bisa dibuat dan bisa dilanggar, tapi tidak bisa dipegang.",["Janji","Kunci","Pagar"],0,"Janji."],
+["Dibaca dari depan atau dari belakang hasilnya sama, dan sering muncul di kolam.",["Katak","Kodok","Kolam"],0,"Katak. Kata yang begini disebut palindrom, seperti malam dan ibu."],
+["Orang rapat dari rumah lewat laptop. Rapatnya disebut rapat…",["Daring","Luring","Tautan"],0,"Daring, kependekan dari dalam jaringan. Lawannya luring."],
+["Kalau kamu bilang ini ke temanmu, dia ikut termasuk. Kata gantinya?",["Kita","Kami","Mereka"],0,"Kita mencakup lawan bicara. Kami tidak."],
+["Dari bahasa Belanda kantoor, artinya tempat orang bekerja.",["Kantor","Kursi","Jendela"],0,"Kantor. Kursi dari Arab, jendela dari Portugis."],
+["Apa hasil me- + sikat?",["Menyikat","Mensikat","Mesikat"],0,"Huruf s luluh, jadi menyikat."],
+["Orang Indonesia punya kata sendiri untuk selfie, yaitu…",["Swafoto","Gawai","Peretas"],0,"Swafoto. Gawai itu gadget, peretas itu hacker."]];
+
+/* Huruf acak: [kata, petunjuk] */
+const A=[["bendera","Dikibarkan tiap 17 Agustus. Serapan dari bahasa Portugis."],
+["jendela","Dibuka pagi hari supaya udara masuk. Dari bahasa Portugis juga."],
+["selamat","Diucapkan waktu ulang tahun. Aslinya dari bahasa Arab."],
+["kantor","Tempat kerja. Aslinya kantoor dalam bahasa Belanda."],
+["bahasa","Yang sedang kamu pelajari sekarang. Dari bahasa Sanskerta."],
+["sepatu","Dipakai di kaki, dari kata sapato dalam bahasa Portugis."],
+["lumpia","Gorengan isi rebung, dibawa dari kuliner Tionghoa."],
+["kursi","Tempat duduk. Dari bahasa Arab."],
+["swafoto","Foto diri sendiri, padanan resmi selfie."],
+["unduh","Padanan resmi download."],
+["peretas","Padanan resmi hacker."],
+["tetikus","Alat di samping laptop yang diklik. Padanan resmi mouse."]];
+
+/* Betul atau ngawur: [pernyataan, benar? (1/0), catatan] */
+const T=[["“Silahkan” adalah bentuk baku.",0,"Bakunya “silakan”. Banyak yang salah karena terbiasa mendengarnya."],
+["Kata “meja” dipinjam dari bahasa Portugis.",1,"Betul, dari kata mesa."],
+["Sumpah Pemuda diikrarkan tahun 1945.",0,"Tahunnya 1928. Tahun 1945 itu proklamasi."],
+["“Para guru-guru” sudah penulisan yang efektif.",0,"“Para” sudah menyatakan jamak, cukup “para guru”."],
+["me- + sapu menjadi menyapu.",1,"Betul, huruf s luluh dan awalannya menjadi meny-."],
+["“Kami” termasuk orang yang diajak bicara.",0,"Yang termasuk lawan bicara itu “kita”."],
+["Yang baku “Jumat”, bukan “Jum’at”.",1,"Betul."],
+["Bahasa Indonesia ditetapkan sebagai bahasa negara dalam UUD 1945.",1,"Betul, tertulis di Pasal 36."],
+["“Dimana” boleh ditulis serangkai.",0,"Ditulis terpisah: “di mana”."],
+["Yang baku “antre”, bukan “antri”.",1,"Betul."],
+["“Mempengaruhi” adalah bentuk baku.",0,"Bakunya “memengaruhi”, karena huruf p luluh."],
+["Sebelum 1972, kata “cinta” biasa ditulis “tjinta”.",1,"Betul. Sebelum EYD, bunyi c ditulis tj."]];
+
+/* Mana yang benar: [pilihan, indeks benar, catatan] */
+const BN=[[["Para siswa-siswa lupa membawa buku.","Para siswa lupa membawa buku."],1,"“Para” sudah menyatakan jamak, jadi kata ulang tidak diperlukan."],
+[["Silahkan duduk, Pak.","Silakan duduk, Pak."],1,"Bakunya silakan."],
+[["Dimana kamu tinggal?","Di mana kamu tinggal?"],1,"“Di mana” ditulis terpisah."],
+[["Hasil analisa itu belum keluar.","Hasil analisis itu belum keluar."],1,"Bakunya analisis."],
+[["Rapat itu membahas anggaran.","Dalam rapat itu membahas anggaran."],0,"Subjek tidak boleh diawali kata depan seperti “dalam”."],
+[["Dia belajar agar supaya lulus.","Dia belajar agar lulus."],1,"“Agar” dan “supaya” artinya sama, pakai salah satu."],
+[["Bacalah buku itu dulu.","Baca lah buku itu dulu."],0,"Partikel -lah ditulis serangkai dengan kata di depannya."],
+[["Ayah bertanya, “kapan kamu pulang?”","Ayah bertanya, “Kapan kamu pulang?”"],1,"Huruf pertama ucapan langsung ditulis kapital."]];
+
+/* Lanjutkan peribahasa: [awal, pilihan, indeks benar, arti] */
+const PL=[["Sedia payung sebelum…",["hujan","panas","berangkat"],0,"Bersiap sebelum masalah datang."],
+["Air beriak tanda tak…",["dalam","jernih","tenang"],0,"Orang yang kurang ilmu biasanya banyak bicara."],
+["Ada gula ada…",["semut","kopi","manis"],0,"Di tempat yang menguntungkan, orang akan berdatangan."],
+["Tong kosong nyaring…",["bunyinya","isinya","suaranya"],0,"Maknanya mirip dengan air beriak tanda tak dalam."],
+["Rajin pangkal…",["pandai","kaya","sehat"],0,"Ketekunan adalah awal dari kepandaian."],
+["Bagai pinang dibelah…",["dua","tiga","empat"],0,"Dua hal yang rupanya sangat mirip."],
+["Di mana bumi dipijak, di situ langit…",["dijunjung","dipandang","dilihat"],0,"Hormati adat tempat kita berada."],
+["Berat sama dipikul, ringan sama…",["dijinjing","dibawa","dipegang"],0,"Bekerja sama dalam suka dan duka."],
+["Sekali merengkuh dayung, dua tiga pulau…",["terlampaui","terlihat","terkenal"],0,"Sekali kerja, beberapa tujuan tercapai sekaligus."]];
+
+function mc(q,opts,c,note,hint,done){const b=$("#gbox");
+ b.innerHTML='<div class="gq"></div><div class="gh"></div><div class="mc"></div><div class="gf"></div>';
+ b.querySelector(".gq").textContent=q;b.querySelector(".gh").textContent=hint||"";
+ const m=acak(opts.map((t,i)=>({t,ok:i===c}))),box=b.querySelector(".mc"),f=b.querySelector(".gf");
+ m.forEach(o=>{const x=document.createElement("button");x.className="opt";x.textContent=o.t;
+  x.onclick=()=>{box.querySelectorAll("button").forEach((y,j)=>{y.disabled=true;if(m[j].ok)y.classList.add("ok");else if(y===x)y.classList.add("no")});
+   f.textContent=(o.ok?pilih(BENAR):pilih(SALAH))+" "+note+" ";const n=document.createElement("button");n.className="btn";n.textContent="Lanjut";n.onclick=()=>done(o.ok);f.appendChild(n)};
+  box.appendChild(x)})}
+function akhir(s,n,ulang){const b=$("#gbox");b.innerHTML='<div class="gq">Skormu: '+s+' dari '+n+'</div><div class="gh"></div><button class="btn" id="gx">Main lagi</button>';b.querySelector(".gh").textContent=komentar(s,n);$("#gx").onclick=ulang}
+/* penjalan umum: ambil n soal acak, tampilkan satu per satu */
+function jalan(daftar,n,buat){let q,i,s;
+ const mulai=()=>{q=acak(daftar).slice(0,n);i=0;s=0;maju()};
+ const maju=()=>{if(i>=q.length)return akhir(s,q.length,mulai);
+  const[teks,opts,c,note,hint]=buat(q[i]);
+  mc(teks,opts,c,note,"Soal "+(i+1)+" dari "+q.length+" · skor "+s+(hint?" · "+hint:""),ok=>{if(ok)s++;i++;maju()})};
+ mulai()}
+const G=[
+ ()=>jalan(R2,8,([q,o,c,n])=>[q,o,c,n]),
+ ()=>jalan(A,7,([w,h])=>{let m;do m=[...w].sort(()=>Math.random()-.5).join("");while(m===w);
+  const d=acak(A.map(x=>x[0]).filter(x=>x!==w)).slice(0,3);
+  return["Huruf diacak: "+m.toUpperCase(),[w,...d],0,"Jawabannya “"+w+"”.",h]}),
+ ()=>{const b=$("#gbox");let q,i,s;
+  const mulai=()=>{q=acak(T).slice(0,8);i=0;s=0;r()};
+  const r=()=>{if(i>=q.length)return akhir(s,q.length,mulai);
+   const[p,v,n]=q[i];
+   b.innerHTML='<div class="gq"></div><div class="gh"></div><button class="btn" data-v="1">Betul</button> <button class="btn" data-v="0">Ngawur</button><div class="gf"></div>';
+   b.querySelector(".gq").textContent=p;b.querySelector(".gh").textContent="Soal "+(i+1)+" dari "+q.length+" · skor "+s;
+   b.querySelectorAll("[data-v]").forEach(x=>x.onclick=()=>{b.querySelectorAll("[data-v]").forEach(y=>y.disabled=true);const ok=+x.dataset.v===v;if(ok)s++;
+    b.querySelector(".gf").innerHTML=(ok?pilih(BENAR):pilih(SALAH))+" "+n+' <button class="btn" id="gn">Lanjut</button>';$("#gn").onclick=()=>{i++;r()}})};
+  mulai()},
+ ()=>jalan(BN,6,([o,c,n])=>["Mana kalimat yang penulisannya benar?",o,c,n]),
+ ()=>jalan(PL,6,([a,o,c,n])=>["Lanjutkan: "+a,o,c,n])];
+document.querySelectorAll("[data-g]").forEach(c=>c.onclick=()=>{document.querySelectorAll("[data-g]").forEach(x=>x.setAttribute("aria-pressed",x===c));G[+c.dataset.g]()});
+document.querySelectorAll("[data-m]").forEach(c=>c.onclick=()=>{const d=$("#"+c.dataset.m);d.open=true;setTimeout(()=>d.scrollIntoView({behavior:"smooth",block:"nearest"}),60)});
+G[0]();show("pembuka",1);
+
+/* ===== Teks bubble: judul bergelombang dan kata berganti ===== */
+(function(){
+ if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ const h=$(".hero h1");
+ if(h){h.setAttribute("aria-label",h.textContent);h.innerHTML=h.textContent.split(" ").map((w,i)=>'<span class="h1w" aria-hidden="true" style="animation-delay:'+(i*90)+'ms,'+(900+i*180)+'ms">'+w+'</span>').join(" ")}
+ const kb=$("#kb");
+ if(kb)kb.addEventListener("click",()=>{["#kw","#kt","#ke"].forEach((q,i)=>{const e=$(q);e.classList.remove("ganti");void e.offsetWidth;e.style.animationDelay=(i*70)+"ms";e.classList.add("ganti")})});
+})();
+
+/* ===== Ringan: tema per menu, menu geser, konfeti kecil ===== */
+(function(){
+ document.body.dataset.tema="pembuka";
+const nav=$("header nav"),calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ /* isi muncul bergerak sendiri saat digulir ke layar, lalu diam */
+ let io=null;
+ const BOX=".pairs,.grid,.ig,.acc,.cta,.chips,.tl";
+ function animateIn(){if(calm||!("IntersectionObserver" in window))return;
+  document.querySelectorAll(".rv").forEach(e=>e.classList.remove("rv","in"));
+  if(io)io.disconnect();
+  io=new IntersectionObserver(en=>{
+   en.filter(x=>x.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top||a.boundingClientRect.left-b.boundingClientRect.left).forEach((x,i)=>{
+    const e=x.target,d=Math.min(i*70,350);e.style.setProperty("--d",d+"ms");e.classList.add("in");io.unobserve(e);
+    setTimeout(()=>{e.classList.remove("rv","in");e.style.removeProperty("--d")},1100+d)})
+  },{threshold:.05,rootMargin:"0px 0px -6% 0px"});
+  document.querySelectorAll("[data-cat]:not(.hide)").forEach(a=>{[...a.children].forEach(c=>{
+   (c.matches(BOX)?[...c.children]:[c]).forEach(e=>{e.classList.add("rv");io.observe(e)})})})}
+ const _s=show;show=function(f){document.body.dataset.tema=f;const r=_s.apply(this,arguments);
+  const b=nav.querySelector('[aria-pressed="true"]');
+  if(b&&nav.scrollWidth>nav.clientWidth)nav.scrollTo({left:b.offsetLeft-(nav.clientWidth-b.clientWidth)/2,behavior:"smooth"});
+  animateIn();
+  return r};
+ animateIn();
+ if(calm)return;
+ let cv=null,cx,ps=[],run=false;
+ function tick(){cx.clearRect(0,0,cv.width,cv.height);
+  for(const p of ps){p.vy+=.32;p.x+=p.vx;p.y+=p.vy;p.vx*=.99;p.rot+=p.vr;p.life++;
+   cx.save();cx.translate(p.x,p.y);cx.rotate(p.rot);cx.fillStyle=p.c;cx.globalAlpha=Math.max(0,1-p.life/90);cx.fillRect(-p.r,-p.r/2,p.r*2,p.r);cx.restore()}
+  ps=ps.filter(p=>p.life<90&&p.y<innerHeight+40);
+  if(ps.length)requestAnimationFrame(tick);else{run=false;cv.remove();cv=null}}
+ function boom(){
+  if(!cv){cv=document.createElement("canvas");cv.id="boom";cv.setAttribute("aria-hidden","true");cv.width=innerWidth;cv.height=innerHeight;document.body.appendChild(cv);cx=cv.getContext("2d")}
+  const cl=["#D7263D","#F6B91B","#0B7A75","#4C5BD4","#fff","#F08A4B"];
+  for(let i=0;i<60;i++)ps.push({x:innerWidth/2+(Math.random()-.5)*160,y:innerHeight*.55,vx:(Math.random()-.5)*12,vy:-Math.random()*13-4,r:3+Math.random()*3,c:cl[i%cl.length],rot:Math.random()*6,vr:(Math.random()-.5)*.4,life:0});
+  if(!run){run=true;requestAnimationFrame(tick)}}
+ new MutationObserver(()=>{document.querySelectorAll(".gq,.quiz .q").forEach(e=>{if(e.dataset.fx)return;
+  const m=e.textContent.match(/Skor(?:mu| akhirmu): (\d+) dari (\d+)/);
+  if(m){e.dataset.fx=1;if(m[1]===m[2]&&+m[2]>0)boom()}})}).observe($("main"),{childList:true,subtree:true});
+})();
+</script>
+</body>
+</html>
